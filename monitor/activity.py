@@ -134,8 +134,21 @@ def format_workload(row: dict[str, Any] | None) -> str:
     return "  ·  ".join(parts)
 
 
+# One shared workload snapshot per UI frame so latest_workload + latest_chart
+# do not each re-probe MiniMax / gpt-oss.
+_WORKLOAD_FRAME: dict[str, Any] = {"at": 0.0, "max_age_s": None, "row": None}
+_WORKLOAD_FRAME_TTL_S = 0.75
+
+
 def latest_workload(max_age_s: float = 120.0) -> dict[str, Any] | None:
     """Prefer MiniMax video, then gpt-oss serving, else TensCUDA activity JSONL."""
+    now = time.time()
+    if (
+        _WORKLOAD_FRAME.get("max_age_s") == max_age_s
+        and (now - float(_WORKLOAD_FRAME.get("at") or 0.0)) < _WORKLOAD_FRAME_TTL_S
+    ):
+        return _WORKLOAD_FRAME.get("row")  # type: ignore[return-value]
+
     try:
         from monitor.minimax import fetch_live as minimax_live
 
@@ -143,6 +156,7 @@ def latest_workload(max_age_s: float = 120.0) -> dict[str, Any] | None:
     except Exception:
         live = None
     if live:
+        _WORKLOAD_FRAME.update({"at": now, "max_age_s": max_age_s, "row": live})
         return live
     try:
         from monitor.gpt_oss import fetch_live as gpt_oss_live
@@ -151,8 +165,11 @@ def latest_workload(max_age_s: float = 120.0) -> dict[str, Any] | None:
     except Exception:
         gpt = None
     if gpt:
+        _WORKLOAD_FRAME.update({"at": now, "max_age_s": max_age_s, "row": gpt})
         return gpt
-    return latest(max_age_s=max_age_s)
+    row = latest(max_age_s=max_age_s)
+    _WORKLOAD_FRAME.update({"at": now, "max_age_s": max_age_s, "row": row})
+    return row
 
 
 def latest_tok_s(max_age_s: float = 15.0) -> float | None:

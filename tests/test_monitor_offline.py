@@ -237,9 +237,12 @@ def test_latest_workload_prefers_gpt_oss_over_jsonl(monkeypatch):
 def test_minimax_fetch_live_parses_list(monkeypatch):
     from monitor import minimax
 
+    minimax.reset_cache()
+    monkeypatch.setenv("MINIMAX_URL", "http://127.0.0.1:20000")
+
     def fake_get(path: str, timeout: float = 0.4):
         if path == "/v1/videos/generations":
-            return {
+            return "ok", {
                 "object": "list",
                 "data": [
                     {
@@ -261,8 +264,8 @@ def test_minimax_fetch_live_parses_list(monkeypatch):
                 ],
             }
         if path == "/v1/health":
-            return {"model": "MiniMaxAI/MiniMax-H3"}
-        return None
+            return "ok", {"model": "MiniMaxAI/MiniMax-H3"}
+        return "error", None
 
     monkeypatch.setattr(minimax, "_get_json", fake_get)
     row = minimax.fetch_live()
@@ -272,6 +275,85 @@ def test_minimax_fetch_live_parses_list(monkeypatch):
     assert row["progress"] == 0.42
     assert row["mode"] == "fl2va"
     assert row["job_id"] == "vid_run"
+
+
+def test_minimax_negative_cache_after_404(monkeypatch):
+    from monitor import minimax
+
+    minimax.reset_cache()
+    monkeypatch.setenv("MINIMAX_URL", "http://127.0.0.1:20000")
+    calls = {"n": 0}
+
+    def fake_get(path: str, timeout: float = 0.4):
+        calls["n"] += 1
+        if path == "/v1/videos/generations":
+            return "404", None
+        return "error", None
+
+    monkeypatch.setattr(minimax, "_get_json", fake_get)
+    monkeypatch.setattr(minimax.time, "time", lambda: 1000.0)
+    assert minimax.fetch_live() is None
+    assert calls["n"] == 1
+    # Same frame cache + negative cache: no more HTTP.
+    assert minimax.fetch_live() is None
+    assert calls["n"] == 1
+    # After frame TTL, still negative-cached.
+    monkeypatch.setattr(minimax.time, "time", lambda: 1001.0)
+    assert minimax.fetch_live() is None
+    assert calls["n"] == 1
+
+
+def test_minimax_skips_without_expectation(monkeypatch):
+    from monitor import minimax
+
+    minimax.reset_cache()
+    monkeypatch.delenv("MINIMAX_URL", raising=False)
+    calls = {"n": 0}
+    now = {"t": 5000.0}
+
+    def fake_get(path: str, timeout: float = 0.4):
+        calls["n"] += 1
+        if path == "/v1/models":
+            return "ok", {"data": [{"id": "openai/gpt-oss-20b"}]}
+        raise AssertionError(f"unexpected probe {path}")
+
+    monkeypatch.setattr(minimax, "_get_json", fake_get)
+    monkeypatch.setattr(minimax.time, "time", lambda: now["t"])
+    assert minimax.fetch_live() is None
+    assert calls["n"] == 1  # models check only
+    # Past frame TTL, expectation still cached → no more HTTP.
+    now["t"] = 5001.0
+    assert minimax.fetch_live() is None
+    assert calls["n"] == 1
+
+
+def test_workload_and_chart_share_one_minimax_fetch(monkeypatch):
+    from monitor import minimax
+
+    minimax.reset_cache()
+    activity._WORKLOAD_FRAME.update({"at": 0.0, "max_age_s": None, "row": None})
+    calls = {"n": 0}
+
+    def fake_live():
+        calls["n"] += 1
+        return {
+            "phase": "denoising",
+            "kind": "video",
+            "model": "MiniMax-H3",
+            "progress": 0.5,
+            "step": 4,
+            "total_steps": 8,
+        }
+
+    monkeypatch.setattr(minimax, "fetch_live", fake_live)
+    monkeypatch.setattr("monitor.gpt_oss.fetch_live", lambda: None)
+    monkeypatch.setattr(activity, "latest", lambda max_age_s=120.0: None)
+    w1 = activity.latest_workload()
+    chart = activity.latest_chart()
+    assert w1 is not None
+    assert chart is not None
+    assert chart["mode"] == "video"
+    assert calls["n"] == 1
 
 
 def test_term_render_frame_video():
