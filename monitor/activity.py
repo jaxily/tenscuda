@@ -89,7 +89,24 @@ def latest(max_age_s: float = 120.0) -> dict[str, Any] | None:
 def format_workload(row: dict[str, Any] | None) -> str:
     if not row:
         return "Idle"
+    kind = str(row.get("kind") or "")
     phase = str(row.get("phase") or "running")
+    if kind == "gpt_oss" or phase.startswith("gpt-oss"):
+        parts = ["gpt-oss serving"]
+        conc = row.get("concurrency")
+        if isinstance(conc, int) and conc > 0:
+            parts.append(f"c={conc}")
+        rate = row.get("rate")
+        unit = str(row.get("rate_unit") or "")
+        if isinstance(rate, (int, float)) and unit and float(rate) > 0.05:
+            if unit == "req/min":
+                parts.append(f"{float(rate):.1f} req/min")
+            else:
+                parts.append(f"{float(rate):.1f} {unit}")
+        inflight = row.get("in_flight")
+        if isinstance(inflight, int):
+            parts.append(f"in flight: {inflight}")
+        return "  ·  ".join(parts)
     parts = [phase.replace("_", " ").capitalize()]
     short = short_model_name(row.get("model"))
     if short:
@@ -118,15 +135,23 @@ def format_workload(row: dict[str, Any] | None) -> str:
 
 
 def latest_workload(max_age_s: float = 120.0) -> dict[str, Any] | None:
-    """Prefer a live MiniMax video job; else recent TensCUDA activity JSONL."""
+    """Prefer MiniMax video, then gpt-oss serving, else TensCUDA activity JSONL."""
     try:
-        from monitor.minimax import fetch_live
+        from monitor.minimax import fetch_live as minimax_live
 
-        live = fetch_live()
+        live = minimax_live()
     except Exception:
         live = None
     if live:
         return live
+    try:
+        from monitor.gpt_oss import fetch_live as gpt_oss_live
+
+        gpt = gpt_oss_live()
+    except Exception:
+        gpt = None
+    if gpt:
+        return gpt
     return latest(max_age_s=max_age_s)
 
 
@@ -161,12 +186,14 @@ def latest_decode(max_age_s: float = 15.0) -> dict[str, Any] | None:
 
 
 def latest_chart(max_age_s: float = 120.0) -> dict[str, Any] | None:
-    """Chart payload for the top series: video progress % or LLM tok/s."""
+    """Chart payload for the top series: video %, gpt-oss rate, or LLM tok/s."""
     row = latest_workload(max_age_s=max_age_s)
     if not row:
         return None
     if row.get("kind") == "video" or (
-        row.get("progress") is not None and row.get("tok_s") is None
+        row.get("progress") is not None
+        and row.get("tok_s") is None
+        and row.get("kind") != "gpt_oss"
     ):
         try:
             progress = float(row.get("progress") or 0.0)
@@ -186,6 +213,30 @@ def latest_chart(max_age_s: float = 120.0) -> dict[str, Any] | None:
     phase = str(row.get("phase") or "")
     if phase in ("idle", "loading"):
         return None
+    if row.get("kind") == "gpt_oss" or phase.startswith("gpt-oss"):
+        rate = row.get("rate")
+        if rate is None:
+            rate = row.get("tok_s")
+        if rate is None:
+            rate = row.get("req_per_min")
+        if rate is None:
+            # Still show an active series at 0 so the UI isn't blank mid-tick.
+            rate = 0.0
+        try:
+            value = float(rate)
+        except (TypeError, ValueError):
+            value = 0.0
+        unit = str(row.get("rate_unit") or ("tok/s" if row.get("tok_s") is not None else "req/min"))
+        title = "Decode speed" if unit == "tok/s" else "req/min"
+        return {
+            "mode": "decode",
+            "value": max(0.0, value),
+            "unit": unit,
+            "title": title,
+            "model": short_model_name(row.get("model")) or "gpt-oss",
+            "params": row.get("params"),
+            "in_flight": row.get("in_flight"),
+        }
     tok_s = row.get("tok_s")
     if tok_s is None:
         return None

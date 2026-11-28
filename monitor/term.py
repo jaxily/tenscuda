@@ -197,14 +197,18 @@ def _chart_label(chart: dict[str, Any] | None) -> tuple[str, str, float | None, 
         if chart.get("model"):
             label = f"{label}  ·  {chart['model']}"
         return "Gen progress", label, pct, 100.0
-    tok = float(chart["value"])
-    label = f"{tok:.1f} tok/s"
+    rate = float(chart["value"])
+    unit = str(chart.get("unit") or "tok/s")
+    title = str(chart.get("title") or ("Decode speed" if unit == "tok/s" else "req/min"))
+    label = f"{rate:.1f} {unit}"
     if chart.get("model"):
         label = f"{label}  ·  {chart['model']}"
     if chart.get("params"):
         label = f"{label} ({chart['params']})"
-    scale = max(tok * 1.25, 10.0)
-    return "Decode speed", label, tok, scale
+    if isinstance(chart.get("in_flight"), int):
+        label = f"{label}  ·  in flight: {chart['in_flight']}"
+    scale = max(rate * 1.25, 10.0)
+    return title, label, rate, scale
 
 
 def _badge(text: str, fg: tuple[int, int, int], on: bool) -> str:

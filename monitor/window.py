@@ -124,21 +124,25 @@ class MonitorWindow(Adw.ApplicationWindow):
                 label = f"{label}  ·  {chart['model']}"
             self._tok.set_value_text(label)
         else:
-            self._tok.set_title("Decode speed")
+            unit = str(chart.get("unit") or "tok/s")
+            title = str(chart.get("title") or ("Decode speed" if unit == "tok/s" else "req/min"))
+            self._tok.set_title(title)
             self._tok.y_min_fixed = 0
-            tok_s = float(chart["value"])
+            rate = float(chart["value"])
             # Leave headroom when switching back from a 0–100% video series.
             if self._tok.y_max_fixed is not None and self._tok.y_max_fixed >= 99:
-                self._tok.y_max_fixed = max(tok_s * 1.25, 10.0)
-            self._tok.push(tok_s)
-            label = f"{tok_s:.1f} tok/s"
+                self._tok.y_max_fixed = max(rate * 1.25, 10.0)
+            self._tok.push(rate)
+            label = f"{rate:.1f} {unit}"
             if chart.get("model"):
                 label = f"{label}  ·  {chart['model']}"
             if chart.get("params"):
                 label = f"{label} ({chart['params']})"
+            if isinstance(chart.get("in_flight"), int):
+                label = f"{label}  ·  in flight: {chart['in_flight']}"
             self._tok.set_value_text(label)
-            if self._tok.y_max_fixed is None or tok_s > self._tok.y_max_fixed * 0.9:
-                self._tok.y_max_fixed = max(tok_s * 1.25, 10.0)
+            if self._tok.y_max_fixed is None or rate > self._tok.y_max_fixed * 0.9:
+                self._tok.y_max_fixed = max(rate * 1.25, 10.0)
 
         self._temp.push(snap.get("temp_c"))
         self._power.push(snap.get("power_w"))

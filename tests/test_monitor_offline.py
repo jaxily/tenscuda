@@ -110,6 +110,130 @@ def test_latest_chart_prefers_minimax(monkeypatch):
     assert chart["title"] == "Gen progress"
 
 
+def test_format_workload_gpt_oss():
+    text = activity.format_workload(
+        {
+            "phase": "gpt-oss serving",
+            "kind": "gpt_oss",
+            "model": "gpt-oss",
+            "concurrency": 2,
+            "rate": 5.2,
+            "rate_unit": "req/min",
+            "in_flight": 1,
+        }
+    )
+    assert text.startswith("gpt-oss serving")
+    assert "c=2" in text
+    assert "5.2 req/min" in text
+    assert "in flight: 1" in text
+
+
+def test_latest_chart_gpt_oss_req_min(monkeypatch):
+    monkeypatch.setattr(
+        activity,
+        "latest_workload",
+        lambda max_age_s=120.0: {
+            "phase": "gpt-oss serving",
+            "kind": "gpt_oss",
+            "model": "gpt-oss",
+            "rate": 4.8,
+            "rate_unit": "req/min",
+            "in_flight": 2,
+        },
+    )
+    chart = activity.latest_chart()
+    assert chart is not None
+    assert chart["mode"] == "decode"
+    assert chart["unit"] == "req/min"
+    assert chart["title"] == "req/min"
+    assert chart["value"] == 4.8
+    assert chart["in_flight"] == 2
+
+
+def test_gpt_oss_probe_metrics_and_graphrag(monkeypatch):
+    from monitor import gpt_oss
+
+    gpt_oss.reset_cache()
+    metrics_a = (
+        'http_requests_total{handler="/v1/chat/completions",method="POST",status="2xx"} 100.0\n'
+        "vllm:num_requests_running 2.0\n"
+        "vllm:generation_tokens_total 1000.0\n"
+    )
+    metrics_b = (
+        'http_requests_total{handler="/v1/chat/completions",method="POST",status="2xx"} 103.0\n'
+        "vllm:num_requests_running 1.0\n"
+        "vllm:generation_tokens_total 1300.0\n"
+    )
+    state = {"n": 0}
+
+    def fake_get(path: str, timeout: float = 0.35):
+        assert path == "/metrics"
+        state["n"] += 1
+        return metrics_a if state["n"] == 1 else metrics_b
+
+    monkeypatch.setattr(gpt_oss, "_get_text", fake_get)
+    monkeypatch.setattr(gpt_oss, "_docker_chat_count_since", lambda seconds=30.0: 0)
+    monkeypatch.setattr(gpt_oss, "_ragmd_graphrag_concurrency", lambda: 2)
+    monkeypatch.setattr(gpt_oss.time, "time", lambda: 1000.0)
+    row1 = gpt_oss.probe(force=True)
+    assert row1 is not None
+    assert row1["kind"] == "gpt_oss"
+    assert row1["concurrency"] == 2
+    assert row1["in_flight"] == 2
+    # First sample has no rate yet.
+    assert row1["tok_s"] is None
+
+    # Keep metrics history; only expire the 4s result cache.
+    gpt_oss._CACHE["at"] = 0.0
+    gpt_oss._CACHE["row"] = None
+    monkeypatch.setattr(gpt_oss.time, "time", lambda: 1004.0)
+    row2 = gpt_oss.probe(force=True)
+    assert row2 is not None
+    assert row2["tok_s"] is not None
+    assert abs(row2["tok_s"] - 75.0) < 0.01  # 300 tokens / 4s
+    assert row2["rate_unit"] == "tok/s"
+    assert row2["in_flight"] == 1
+
+
+def test_gpt_oss_falls_back_to_req_min(monkeypatch):
+    from monitor import gpt_oss
+
+    gpt_oss.reset_cache()
+    metrics = (
+        'http_requests_total{handler="/v1/chat/completions",method="POST",status="2xx"} 530.0\n'
+    )
+    monkeypatch.setattr(gpt_oss, "_get_text", lambda path, timeout=0.35: metrics)
+    monkeypatch.setattr(gpt_oss, "_docker_chat_count_since", lambda seconds=30.0: 3)
+    monkeypatch.setattr(gpt_oss, "_ragmd_graphrag_concurrency", lambda: None)
+    monkeypatch.setattr(gpt_oss.time, "time", lambda: 2000.0)
+    row = gpt_oss.probe(force=True)
+    assert row is not None
+    assert row["rate_unit"] == "req/min"
+    assert row["req_per_min"] == 6.0  # 3 hits in 30s → 6/min
+    assert "gpt-oss serving" in activity.format_workload(row)
+
+
+def test_latest_workload_prefers_gpt_oss_over_jsonl(monkeypatch):
+    monkeypatch.setattr(
+        "monitor.minimax.fetch_live",
+        lambda: None,
+    )
+    monkeypatch.setattr(
+        "monitor.gpt_oss.fetch_live",
+        lambda: {
+            "phase": "gpt-oss serving",
+            "kind": "gpt_oss",
+            "model": "gpt-oss",
+            "rate": 5.0,
+            "rate_unit": "req/min",
+        },
+    )
+    monkeypatch.setattr(activity, "latest", lambda max_age_s=120.0: {"phase": "decoding", "tok_s": 1})
+    row = activity.latest_workload()
+    assert row is not None
+    assert row["kind"] == "gpt_oss"
+
+
 def test_minimax_fetch_live_parses_list(monkeypatch):
     from monitor import minimax
 
