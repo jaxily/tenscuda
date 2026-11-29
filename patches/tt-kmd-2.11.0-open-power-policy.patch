@@ -1,0 +1,12 @@
+--- a/chardev.c
++++ b/chardev.c
+@@ -1014,7 +1014,8 @@
+ 	    && cancel_delayed_work_sync(&tt_dev->power_down_work))
+ 		dev_dbg(&tt_dev->pdev->dev, "cancelled pending idle powerdown\n");
+ 
+-	if (!power_aware && !tt_dev->detached && !tt_dev->needs_hw_init) {
++	/* power_policy=0: skip legacy open-path power-up (FW may return -EREMOTEIO). */
++	if (power_policy && !power_aware && !tt_dev->detached && !tt_dev->needs_hw_init) {
+ 		ret = tenstorrent_set_aggregated_power_state(tt_dev);
+ 		if (ret < 0)
+ 			dev_warn(&tt_dev->pdev->dev, "Failed to set initial power state: %d\n", ret);
