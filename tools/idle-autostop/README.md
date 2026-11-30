@@ -37,6 +37,8 @@ Do not commit your `config`, `state.json`, `planned-stop` flag, or logs.
 
 Before a real stop, the tool writes a `planned-stop` flag file. `ensure-up` clears it. While that file exists, a container that is down is a **planned idle stop**, not a crash. External health watchdogs that would `docker start` on a failed health check should honor this flag.
 
+`watch` and `status` also self-heal a leftover flag: if the container is running and `GET /v1/models` returns 200 while `planned-stop` still exists (for example an external scheduler ran `docker start` without clearing the flag), the flag is deleted and the event is logged. If the container is up but the API is not ready yet, the flag is left until a later tick. `--dry-run` logs the decision and does not delete the file.
+
 `--dry-run` prints the decision and never starts or stops anything.
 
 ## Commands
@@ -122,3 +124,4 @@ This tool does not change Docker restart policy, firmware, or drivers, so there 
 - `logs/idle-watcher.log` — created on first status/watch (gitignored)
 - `state.json` — last request snapshot (gitignored)
 - `planned-stop` — created only when a real stop happens (gitignored)
+- `test_idle_autostop_stale_flag.py` — offline unit tests for stale planned-stop self-heal

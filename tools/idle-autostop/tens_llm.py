@@ -532,6 +532,69 @@ def planned_stop_present(cfg: dict[str, Any]) -> bool:
     return Path(cfg["planned_stop_file"]).exists()
 
 
+def planned_stop_is_stale(cfg: dict[str, Any], data: dict[str, Any]) -> str:
+    """Classify a planned-stop flag relative to the current container.
+
+    Returns one of:
+      absent             — no flag file
+      planned            — flag present and the container is not running (expected)
+      running_not_ready  — flag present, container running, /v1/models not 200 yet
+      stale              — flag present, container running, /v1/models is 200
+    """
+    if not planned_stop_present(cfg):
+        return "absent"
+    if not data.get("running"):
+        return "planned"
+    models = data.get("models") or {}
+    if models.get("ok"):
+        return "stale"
+    return "running_not_ready"
+
+
+def clear_stale_planned_stop(
+    cfg: dict[str, Any],
+    data: dict[str, Any],
+    *,
+    dry_run: bool = False,
+) -> str:
+    """Clear a leftover planned-stop after an out-of-band start.
+
+    An external supervisor may docker start the container without removing
+    the flag (for example a scheduled quiet-window start). While the stale
+    flag remains, crash-restore watchdogs skip restarts. This heals the flag
+    once the API is ready; it never starts or stops the container.
+
+    Returns an action: absent, planned, left_running_not_ready, would_clear,
+    or cleared.
+    """
+    state = planned_stop_is_stale(cfg, data)
+    if state == "stale":
+        if dry_run:
+            log_line(
+                cfg,
+                "dry-run: would clear stale planned-stop "
+                "(container running and /v1/models 200)",
+            )
+            return "would_clear"
+        if clear_planned_stop(cfg):
+            data["planned_stop"] = False
+            log_line(
+                cfg,
+                "cleared stale planned-stop: container is running and "
+                "/v1/models returned 200",
+            )
+            return "cleared"
+        return "absent"
+    if state == "running_not_ready":
+        log_line(
+            cfg,
+            "planned-stop present while container is running but "
+            "/v1/models is not ready; leaving flag until the API returns 200",
+        )
+        return "left_running_not_ready"
+    return state
+
+
 def resolve_last_request(
     cfg: dict[str, Any],
     cst: dict[str, Any],
@@ -677,7 +740,18 @@ def print_status(data: dict[str, Any], as_json: bool = False) -> None:
 def cmd_status(args: argparse.Namespace) -> int:
     cfg = load_config(Path(args.config))
     data = collect_status(cfg)
+    stale_action = clear_stale_planned_stop(cfg, data, dry_run=bool(args.dry_run))
     print_status(data, as_json=args.json)
+    if stale_action == "cleared" and not args.json:
+        print(
+            "cleared stale planned-stop flag "
+            "(container is running and /v1/models returned 200)"
+        )
+    elif stale_action == "would_clear" and not args.json:
+        print(
+            "dry-run: would clear stale planned-stop "
+            "(container is running and /v1/models returned 200)"
+        )
     return 0 if data.get("exists") else 2
 
 
@@ -821,16 +895,28 @@ def cmd_watch(args: argparse.Namespace) -> int:
     cfg = load_config(Path(args.config))
     dry = bool(args.dry_run)
     data = collect_status(cfg)
+    stale_action = clear_stale_planned_stop(cfg, data, dry_run=dry)
     allowed, reason, data = can_stop(cfg, data)
     idle = data.get("minutes_idle")
     summary = (
         f"watch enabled={cfg['enabled']} dry_run={dry} running={data.get('running')} "
         f"idle_min={idle} threshold={cfg['idle_minutes']} reason={reason} "
         f"busy={len(data.get('busy_blockers') or [])} "
-        f"in_flight={(data.get('in_flight') or {}).get('count', 0)}"
+        f"in_flight={(data.get('in_flight') or {}).get('count', 0)} "
+        f"stale_planned_stop={stale_action}"
     )
     log_line(cfg, summary)
     print(summary)
+    if stale_action == "cleared":
+        print(
+            "cleared stale planned-stop flag "
+            "(container is running and /v1/models returned 200)"
+        )
+    elif stale_action == "would_clear":
+        print(
+            "dry-run: would clear stale planned-stop "
+            "(container is running and /v1/models returned 200)"
+        )
     if reason != "idle_threshold_met":
         print(f"no stop: {reason}")
         return 0
