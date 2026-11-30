@@ -131,6 +131,12 @@ once a second by default (`--interval` or `TENSCUDA_MONITOR_INTERVAL`), draws
 framed gauges and sparklines for workload, temperature, power, AI clock and
 host RAM, and exits on `q` or Esc.
 
+![uptens --tty on a P150a serving gpt-oss-20b](images/uptens-tty.png)
+
+*Live `uptens --tty` on a Blackhole P150a serving gpt-oss-20b at 13.8 req/min, 68 °C, 95 W, AI clock 1,350 MHz, host RAM 8.2/30.5 GiB.*
+
+A lighter-load capture of the same board (4.0 req/min, 82 W, 68 °C, 1,350 MHz, 8.2/30.5 GiB) is at [`images/uptens-tty-light.png`](images/uptens-tty-light.png).
+
 Added in
 [fafef2d](https://github.com/jaxily/tenscuda/commit/fafef2d1176a25e77e322265961316306496847f)
 and polished in
