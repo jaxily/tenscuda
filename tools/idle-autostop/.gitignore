@@ -1,0 +1,6 @@
+config
+state.json
+planned-stop
+logs/
+__pycache__/
+*.pyc

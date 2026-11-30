@@ -1,0 +1,13 @@
+[Unit]
+Description=Idle auto-stop check for a local vLLM container (one-shot)
+# Safe if started accidentally: config enabled=false refuses to stop.
+
+[Service]
+Type=oneshot
+# Replace INSTALL_DIR with the absolute path to tools/idle-autostop.
+WorkingDirectory=INSTALL_DIR
+ExecStart=INSTALL_DIR/tens-llm watch
+Nice=10
+
+[Install]
+WantedBy=default.target

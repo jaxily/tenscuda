@@ -241,6 +241,13 @@ bash scripts/install_monitor_on_host.sh
 
 Then open **TensCUDA Monitor** from Activities, or run `tenscuda-monitor`. See [packaging/README.md](packaging/README.md).
 
+## Idle auto-stop for a local vLLM container
+
+An optional helper in [tools/idle-autostop](tools/idle-autostop) can stop an existing vLLM Docker
+container after a configurable idle period so the card can drop to its idle clock, then bring the
+same container back with `tens-llm ensure-up`. Disabled by default. See that README for safety
+gates, systemd install, and rollback.
+
 ## Benchmark your card
 
 A speedtest-style standard benchmark: fixed prompt, 32 new tokens, greedy decoding, seed 0,

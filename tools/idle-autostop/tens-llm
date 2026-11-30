@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Wrapper so job runners and docs can call `tens-llm ensure-up`.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$ROOT/tens_llm.py" "$@"

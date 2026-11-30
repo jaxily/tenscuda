@@ -1,0 +1,43 @@
+# Copy this file to "config" in the same directory and edit the values.
+# The systemd user timer may be installed, but watch will never stop the
+# container while enabled=false.
+
+enabled=false
+
+# Stop after this many minutes with no POST /v1/chat/completions, and only
+# when no configured busy-process gate is running and no request is in flight
+# (established TCP on the API port).
+idle_minutes=60
+check_interval_minutes=5
+
+# Existing Docker container only. This tool never recreates it.
+container=your-vllm-container
+
+# Local OpenAI-compatible API. Change if the server is bound elsewhere.
+host=127.0.0.1
+port=20000
+
+# Cold starts on a 20B-class model can take several minutes; 15 minutes is a safe wait.
+ensure_up_timeout_sec=900
+# Long graceful stop so the server can release the device instead of a 10s SIGKILL.
+stop_timeout_sec=180
+
+# After a cold start only, optionally require a 1-token chat 200.
+chat_smoke=true
+# Optional. If empty, the first id from GET /v1/models is used.
+chat_model=
+
+# Optional paths (defaults are next to this tool: logs/, state.json, planned-stop).
+# log_file=logs/idle-watcher.log
+# state_file=state.json
+# planned_stop_file=planned-stop
+# Optional path to a sysfs telemetry helper (tt_sysfs_telemetry.py) for clock/power.
+# sysfs_telemetry=
+
+# Comma-separated pgrep -f patterns. Any matching process blocks idle-stop.
+# Example: busy_process_patterns=my-job-runner
+busy_process_patterns=
+
+# Optional regex tested against process command lines (additional gate).
+# Example: busy_cmdline_regex=extract-tick
+busy_cmdline_regex=
