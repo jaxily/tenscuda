@@ -61,6 +61,7 @@ committed `results/*.json`). Model-by-model parity: [docs/COMPATIBILITY.md](docs
 **Grades + stack choice:** [docs/MODEL_SCORES.md](docs/MODEL_SCORES.md) (`results/model_scores.json`).
 
 **Reviewer cheat sheet:** [docs/WHATS_NEW.md](docs/WHATS_NEW.md).
+**Upstream contributions:** [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) — open pull requests to tt-kmd and tt-smi, plus production findings.
 
 ## Quickstart
 
@@ -310,6 +311,7 @@ python scripts/op_parity.py      # per-op error table -> results/op_parity.json
 
 Compatibility reports, bug reports and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 "Model compatibility report" issue template. Every number in this repo has to come from a committed measurement.
+A record of upstream work on tt-kmd and tt-smi is in [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md).
 
 ## License
 
