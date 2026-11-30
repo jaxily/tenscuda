@@ -18,6 +18,8 @@ endorsed by Tenstorrent Inc.
 | Work | Where | Status (30 Nov 2026) |
 |---|---|---|
 | TensCUDA (`.cuda()` adapter, matrix, bench, idle helper) | [jaxily/tenscuda](https://github.com/jaxily/tenscuda) | Public, Apache-2.0 |
+| `uptens` (Ubuntu TensCUDA Monitor) | [monitor/](../monitor) and [packaging/](../packaging) | Public. On `main` the CLI is still `tenscuda-monitor`; the `uptens` name is on branch [`cursor/preserve-client-fixes-2026-11-24`](https://github.com/jaxily/tenscuda/tree/cursor/preserve-client-fixes-2026-11-24) |
+| Terminal monitor (`uptens --tty`) | [`monitor/term.py`](https://github.com/jaxily/tenscuda/blob/cursor/preserve-client-fixes-2026-11-24/monitor/term.py) | Public on that same branch; not yet merged to `main` |
 | Honor `power_policy` on chardev open | [tenstorrent/tt-kmd#339](https://github.com/tenstorrent/tt-kmd/pull/339) | Open, not merged |
 | `tt-smi --sysfs` (no device open, no DMA buffer) | [tenstorrent/tt-smi#294](https://github.com/tenstorrent/tt-smi/pull/294) | Open, not merged |
 | `tt-smi --query` / `--format` / `--watch` | [tenstorrent/tt-smi#295](https://github.com/tenstorrent/tt-smi/pull/295) | Open, not merged (depends on #294) |
@@ -95,6 +97,46 @@ vLLM container after a configurable idle period so the card can drop to its
 idle clock, and bring the **same** container back with `tens-llm ensure-up`.
 It ships **disabled**. Added in
 [347db97](https://github.com/jaxily/tenscuda/commit/347db97651bcbef61e77be804d42e0d1cd93bb2b).
+
+### uptens (Ubuntu desktop monitor)
+
+`uptens` is the TensCUDA card monitor for Ubuntu: a GTK 4 / libadwaita app
+that appears in Activities as **TensCUDA Monitor**. It shows stacked,
+Resources-style charts for decode speed (tok/s), temperature, power, AI clock
+and host memory. Card telemetry (temperature, power, AICLK, card type,
+firmware, PCIe link and KMD version) is read from sysfs and hwmon; host RAM
+comes from `/proc/meminfo`. Those readings do not use torch. When a TensCUDA
+bench or load is running, tok/s and the model name come from an activity log
+under `~/.cache/tenscuda/`.
+
+Install from `dist/tenscuda-monitor_0.1.0_all.deb`, or from a checkout with
+`scripts/install_monitor_on_host.sh`. See the
+[README](../README.md#card-monitor-ubuntu) and
+[packaging/README.md](../packaging/README.md).
+
+On `main` the CLI and desktop Exec are still `tenscuda-monitor`
+([desktop file](../monitor/tenscuda-monitor.desktop)). The rename to `uptens`
+is on the public branch
+[`cursor/preserve-client-fixes-2026-11-24`](https://github.com/jaxily/tenscuda/tree/cursor/preserve-client-fixes-2026-11-24)
+([8287568](https://github.com/jaxily/tenscuda/commit/8287568c0f311fb8b94c0c05201815a8fc28d9a8)).
+That branch also polls MiniMax / tt-model video jobs at `MINIMAX_URL` (default
+`http://127.0.0.1:20000`) so the workload chart can show generation progress.
+
+### Terminal monitor (`uptens --tty`)
+
+A TTY UI that uses the **same sources** as the GTK app and has no GUI
+dependencies, intended for SSH. Launch with `uptens --tty` or
+`python -m monitor --tty` (also `--term`, `--terminal`, or `-t`). It refreshes
+once a second by default (`--interval` or `TENSCUDA_MONITOR_INTERVAL`), draws
+framed gauges and sparklines for workload, temperature, power, AI clock and
+host RAM, and exits on `q` or Esc.
+
+Added in
+[fafef2d](https://github.com/jaxily/tenscuda/commit/fafef2d1176a25e77e322265961316306496847f)
+and polished in
+[61ea18b](https://github.com/jaxily/tenscuda/commit/61ea18bc84d54b8a4e9db465f0fbbb546e24b4c1).
+These commits are on the same public branch and are **not yet merged to
+`main`**.
 
 ## Driver: tt-kmd pull request #339
 
