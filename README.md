@@ -226,6 +226,10 @@ Optional E4: `TENSCUDA_NATIVE_OPS=sdpa,rms_norm` (see [docs/SPEED.md](docs/SPEED
 A GNOME System Monitor–style live view of the Tenstorrent card (temperature, power, AI clock,
 host memory) plus the current TensCUDA workload when a bench/load is running.
 
+![TensCUDA Monitor (uptens) on a P150a during MiniMax-H3 video generation](docs/images/uptens-desktop.png)
+
+*Live TensCUDA Monitor (`uptens`) on a Blackhole P150a during a MiniMax-H3 video generation (denoising step 6/8, 75 °C, 155 W, AI clock 1,031 MHz, host RAM 5.8/30.5 GiB).*
+
 A terminal UI (`uptens --tty`) uses the same sources, has no GUI dependencies, and is meant
 for SSH. On `main` the desktop command is still `tenscuda-monitor`; the `uptens` CLI and
 `--tty` mode are on

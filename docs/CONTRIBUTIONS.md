@@ -122,6 +122,10 @@ is on the public branch
 That branch also polls MiniMax / tt-model video jobs at `MINIMAX_URL` (default
 `http://127.0.0.1:20000`) so the workload chart can show generation progress.
 
+![TensCUDA Monitor (uptens) on a P150a during MiniMax-H3 video generation](images/uptens-desktop.png)
+
+*Live TensCUDA Monitor (`uptens`) on a Blackhole P150a during a MiniMax-H3 video generation (denoising step 6/8, 75 °C, 155 W, AI clock 1,031 MHz, host RAM 5.8/30.5 GiB).*
+
 ### Terminal monitor (`uptens --tty`)
 
 A TTY UI that uses the **same sources** as the GTK app and has no GUI
