@@ -19,7 +19,7 @@ CPU reference on `tens` (matrix bf16 mmap greedy): **~3.05 tok/s**.
 
 | Path | Metric | Rate | vs CPU | Artifact |
 |---|---|---:|---:|---|
-| **tt-metal b32 aggressive BFP4/LOFI** | aggregate throughput | **1346 tok/s** | **~441×** | [results/tt_metal_b32_aggressive_2026-12-01T1835Z.json](../results/tt_metal_b32_aggressive_2026-12-01T1835Z.json) |
+| **tt-metal b32 aggressive BFP4/LOFI** | aggregate throughput | **1346 tok/s** | **~441×** | [results/tt_metal_b32_aggressive_2026-12-01T1835Z.json](../results/tt_metal_b32_aggressive_2026-12-01T1835Z.json) (top1 **85.4%** vs default **91%**: [acc A/B](../results/tt_metal_token_acc_ab_2026-12-01T1905Z.json)) |
 | tt-metal b32 default `performance` | aggregate throughput | **1106 tok/s** | **~362×** | [results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json](../results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json) |
 | **vLLM-TT offline** (256 prompts, max_seqs 32) | tqdm output / peak gen | **~917 / ~935 tok/s** | **~301× / ~307×** | [results/vllm_offline_b32_speed_2026-12-01T1825.json](../results/vllm_offline_b32_speed_2026-12-01T1825.json) |
 | tt-metal batch-1 | tok/s/user | **~40.5** | **~13×** | [TT_METAL_FASTPATH.md](TT_METAL_FASTPATH.md) (Nov 23) |

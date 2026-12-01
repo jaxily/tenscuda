@@ -52,7 +52,14 @@ Custom `--decoder_config_file` with **BFP4** on FF1/FF3/FF2/WQKV/WO, **BFP8** KV
 Artifact: `results/tt_metal_b32_aggressive_2026-12-01T1835Z.json`  
 Config: `results/configs/aggressive_bfp4_decoder.json`  
 
-Smoke quality: generated text is coherent (condiments / Tokyo / etc.) — not a full top‑1 accuracy gate yet.
+Token accuracy (`ci-token-matching` vs HF reference):
+
+| Config | Top1 | Top5 | Aggregate |
+|---|---:|---:|---:|
+| Default `performance` | **91.0%** | **98.0%** | 1106 |
+| Aggressive BFP4/LOFI | **85.4%** | **96.6%** | **1346** |
+
+Δ ≈ **−5.6 pp top1** / −1.4 pp top5 for **+22%** speed. Artifact: `results/tt_metal_token_acc_ab_2026-12-01T1905Z.json`.
 
 ## Phase 4 — showcase freeze
 
