@@ -61,18 +61,29 @@ Token accuracy (`ci-token-matching` vs HF reference):
 
 Δ ≈ **−5.6 pp top1** / −1.4 pp top5 for **+22%** speed. Artifact: `results/tt_metal_token_acc_ab_2026-12-01T1905Z.json`.
 
-## Phase 4 — showcase freeze
+## Phase 4 — showcase freeze + decoder sweep
 
-| Claim | Number | Notes |
-|---|---:|---|
-| **Tuned peak (lead)** | **~1346 tok/s** | aggressive decoder config |
-| Default metal `performance` | ~1106 tok/s | stock TT path |
-| vLLM-TT offline | ~917–935 tok/s | serve-shaped |
+One-command peak: `bash scripts/run_tt_speed_showcase.sh --aggressive --skip-offline`  
+Sweep: `bash scripts/run_metal_decoder_sweep.sh`
+
+Decoder sweep (`results/tt_metal_decoder_sweep_2026-12-01T1907Z.json`):
+
+| Config | Aggregate | Top1 | Top5 |
+|---|---:|---:|---:|
+| default `performance` | 1108 | **91.0%** | 98.0% |
+| mlp_bfp4_lofi | 1105 | 90.2% | 98.4% |
+| weights_bfp4_hifi_attn | 1234 | 86.0% | 96.4% |
+| **aggressive_bfp4_lofi** | **1345** | **85.4%** | 96.6% |
+| aggressive_bfp4_kv | 1374 | **62.0%** | 80.2% |
+
+**Lead showcase:** aggressive_bfp4_lofi (~1345, top1 85.4%).  
+**Do not ship** BFP4 KV — accuracy cliff.  
+**M3 ≥1500** still open without a better accuracy path.
 
 ## Targets
 
 | Milestone | Aggregate | Status |
 |---|---:|---|
 | M1 reconfirm ≥1079 | **1106** | **hit** |
-| M2 ≥1200 | **1346** | **hit** (aggressive quant) |
-| M3 ≥1500 stretch | — | still open; needs more BW/kernel headroom |
+| M2 ≥1200 | **1345** | **hit** (aggressive quant, top1 85.4%) |
+| M3 ≥1500 stretch | 1374 attempted | **blocked** — BFP4 KV destroys accuracy |

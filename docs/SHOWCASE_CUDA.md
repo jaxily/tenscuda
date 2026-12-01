@@ -19,9 +19,12 @@ Prereq: [TT_METAL_FASTPATH.md](TT_METAL_FASTPATH.md) (built `~/tt-metal`, `~/vll
 ```bash
 cd ~/tenscuda
 export HF_MODEL=unsloth/Meta-Llama-3.1-8B-Instruct
-bash scripts/run_fast_aggregate_measure.sh   # metal + offline + serve bench → results/
-# Lighter: bash scripts/run_tt_speed_showcase.sh
-# OpenAI serve: bash scripts/run_tt_serve_fast.sh --bench
+# Peak tuned metal (~1346 class; accuracy caveat in SPEED.md):
+bash scripts/run_tt_speed_showcase.sh --aggressive --skip-offline
+# Default metal + vLLM offline:
+bash scripts/run_tt_speed_showcase.sh
+# Full aggregate + serve: bash scripts/run_fast_aggregate_measure.sh
+# Decoder speed/accuracy sweep: bash scripts/run_metal_decoder_sweep.sh
 ```
 
 Full CUDA → OSS metal narrative: [CUDA_TO_METAL.md](CUDA_TO_METAL.md).

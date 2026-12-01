@@ -1,0 +1,516 @@
+{
+  "decoders": {
+    "0": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "1": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "2": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "3": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "4": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "5": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "6": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "7": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "8": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "9": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "10": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "11": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "12": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "13": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "14": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "15": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "16": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "17": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "18": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "19": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "20": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "21": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "22": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "23": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "24": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "25": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "26": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "27": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "28": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "29": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "30": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    },
+    "31": {
+      "precision_cfg": {
+        "FF1_FF3": "BFP4",
+        "FF2": "BFP4",
+        "WQKV": "BFP4",
+        "WO": "BFP4",
+        "KV_CACHE": "BFP8"
+      },
+      "fidelity_cfg": {
+        "LI_FF1_FF3": "LOFI",
+        "LI_FF2": "LOFI",
+        "LI_QKV_DECODE": "HIFI2",
+        "LI_O_DECODE": "HIFI2",
+        "SDPA_DECODE": "HIFI2_NA"
+      }
+    }
+  }
+}

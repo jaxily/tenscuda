@@ -1,0 +1,184 @@
+{
+  "host": "tens",
+  "ts": "2026-12-01T1912Z",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "rows": [
+    {
+      "tag": "default",
+      "phase": "speed",
+      "decoder_config": null,
+      "rc": 0,
+      "avg_ms": 28.89,
+      "tok_s_user": 34.62,
+      "aggregate_tok_s": 1107.75,
+      "ttft_ms": 12.81,
+      "passed": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/speed_default.log"
+    },
+    {
+      "tag": "default",
+      "phase": "accuracy",
+      "decoder_config": null,
+      "rc": 1,
+      "top1_pct": 91.0,
+      "top5_pct": 98.0,
+      "metrics_reported": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/acc_default.log"
+    },
+    {
+      "tag": "mlp_bfp4_lofi",
+      "phase": "speed",
+      "decoder_config": "/home/jake/tenscuda/results/configs/mlp_bfp4_lofi.json",
+      "rc": 0,
+      "avg_ms": 28.95,
+      "tok_s_user": 34.54,
+      "aggregate_tok_s": 1105.29,
+      "ttft_ms": 12.74,
+      "passed": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/speed_mlp_bfp4_lofi.log"
+    },
+    {
+      "tag": "mlp_bfp4_lofi",
+      "phase": "accuracy",
+      "decoder_config": "/home/jake/tenscuda/results/configs/mlp_bfp4_lofi.json",
+      "rc": 0,
+      "top1_pct": 90.2,
+      "top5_pct": 98.4,
+      "metrics_reported": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/acc_mlp_bfp4_lofi.log"
+    },
+    {
+      "tag": "weights_bfp4_hifi_attn",
+      "phase": "speed",
+      "decoder_config": "/home/jake/tenscuda/results/configs/weights_bfp4_hifi_attn.json",
+      "rc": 0,
+      "avg_ms": 25.93,
+      "tok_s_user": 38.56,
+      "aggregate_tok_s": 1233.9,
+      "ttft_ms": 12.08,
+      "passed": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/speed_weights_bfp4_hifi_attn.log"
+    },
+    {
+      "tag": "weights_bfp4_hifi_attn",
+      "phase": "accuracy",
+      "decoder_config": "/home/jake/tenscuda/results/configs/weights_bfp4_hifi_attn.json",
+      "rc": 0,
+      "top1_pct": 86.0,
+      "top5_pct": 96.4,
+      "metrics_reported": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/acc_weights_bfp4_hifi_attn.log"
+    },
+    {
+      "tag": "aggressive_bfp4_lofi",
+      "phase": "speed",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json",
+      "rc": 0,
+      "avg_ms": 23.79,
+      "tok_s_user": 42.03,
+      "aggregate_tok_s": 1344.96,
+      "ttft_ms": 12.08,
+      "passed": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/speed_aggressive_bfp4_lofi.log"
+    },
+    {
+      "tag": "aggressive_bfp4_lofi",
+      "phase": "accuracy",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json",
+      "rc": 0,
+      "top1_pct": 85.4,
+      "top5_pct": 96.6,
+      "metrics_reported": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/acc_aggressive_bfp4_lofi.log"
+    },
+    {
+      "tag": "aggressive_bfp4_kv",
+      "phase": "speed",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_kv.json",
+      "rc": 0,
+      "avg_ms": 23.29,
+      "tok_s_user": 42.93,
+      "aggregate_tok_s": 1373.86,
+      "ttft_ms": 12.03,
+      "passed": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/speed_aggressive_bfp4_kv.log"
+    },
+    {
+      "tag": "aggressive_bfp4_kv",
+      "phase": "accuracy",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_kv.json",
+      "rc": 0,
+      "top1_pct": 62.0,
+      "top5_pct": 80.2,
+      "metrics_reported": true,
+      "log": "/tmp/metal_decoder_sweep_2026-12-01T1907Z/acc_aggressive_bfp4_kv.log"
+    }
+  ],
+  "summary": [
+    {
+      "tag": "default",
+      "aggregate_tok_s": 1107.75,
+      "tok_s_user": 34.62,
+      "ttft_ms": 12.81,
+      "top1_pct": 91.0,
+      "top5_pct": 98.0,
+      "decoder_config": null
+    },
+    {
+      "tag": "mlp_bfp4_lofi",
+      "aggregate_tok_s": 1105.29,
+      "tok_s_user": 34.54,
+      "ttft_ms": 12.74,
+      "top1_pct": 90.2,
+      "top5_pct": 98.4,
+      "decoder_config": "/home/jake/tenscuda/results/configs/mlp_bfp4_lofi.json"
+    },
+    {
+      "tag": "weights_bfp4_hifi_attn",
+      "aggregate_tok_s": 1233.9,
+      "tok_s_user": 38.56,
+      "ttft_ms": 12.08,
+      "top1_pct": 86.0,
+      "top5_pct": 96.4,
+      "decoder_config": "/home/jake/tenscuda/results/configs/weights_bfp4_hifi_attn.json"
+    },
+    {
+      "tag": "aggressive_bfp4_lofi",
+      "aggregate_tok_s": 1344.96,
+      "tok_s_user": 42.03,
+      "ttft_ms": 12.08,
+      "top1_pct": 85.4,
+      "top5_pct": 96.6,
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json"
+    },
+    {
+      "tag": "aggressive_bfp4_kv",
+      "aggregate_tok_s": 1373.86,
+      "tok_s_user": 42.93,
+      "ttft_ms": 12.03,
+      "top1_pct": 62.0,
+      "top5_pct": 80.2,
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_kv.json"
+    }
+  ],
+  "recommended": {
+    "tag": "default",
+    "aggregate_tok_s": 1107.75,
+    "tok_s_user": 34.62,
+    "ttft_ms": 12.81,
+    "top1_pct": 91.0,
+    "top5_pct": 98.0,
+    "decoder_config": null
+  },
+  "rule": "max aggregate among top1>=88% if any, else max aggregate",
+  "recommended_usable_top1_ge_85": {
+    "tag": "aggressive_bfp4_lofi",
+    "aggregate_tok_s": 1344.96,
+    "tok_s_user": 42.03,
+    "ttft_ms": 12.08,
+    "top1_pct": 85.4,
+    "top5_pct": 96.6,
+    "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json"
+  },
+  "pareto_note": "BFP4 KV collapses accuracy (~62% top1). Aggressive BFP4/LOFI is best speed with top1>=85."
+}

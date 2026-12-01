@@ -91,6 +91,11 @@ Boundary (why not TensCUDA): [CUDA_TO_METAL.md](CUDA_TO_METAL.md).
    Artifact: `results/vllm_offline_b32_speed_2026-12-01T1825.json`.
 4. Trace-size knob sweep (64 vs 128 MiB) was flat. Full write-up:
    [THROUGHPUT_TUNE_PLAN_2026-12-01.md](THROUGHPUT_TUNE_PLAN_2026-12-01.md).
+5. Decoder precision sweep (speed + token accuracy): best usable peak remains
+   **aggressive_bfp4_lofi ~1345 tok/s @ 85.4% top1**. BFP4 KV hits ~1374 but collapses to
+   **62% top1** — not showcaseable. Artifact:
+   [results/tt_metal_decoder_sweep_2026-12-01T1907Z.json](../results/tt_metal_decoder_sweep_2026-12-01T1907Z.json).
+   Reproduce peak: `bash scripts/run_tt_speed_showcase.sh --aggressive --skip-offline`.
 
 Earlier Nov 23 session (same host, older metal): metal **1079** / vLLM **~909** — see git history.
 
