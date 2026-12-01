@@ -19,7 +19,8 @@ CPU reference on `tens` (matrix bf16 mmap greedy): **~3.05 tok/s**.
 
 | Path | Metric | Rate | vs CPU | Artifact |
 |---|---|---:|---:|---|
-| **tt-metal `ttt_compat` batch-32** | aggregate throughput | **1106 tok/s** | **~362×** | [results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json](../results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json) |
+| **tt-metal b32 aggressive BFP4/LOFI** | aggregate throughput | **1346 tok/s** | **~441×** | [results/tt_metal_b32_aggressive_2026-12-01T1835Z.json](../results/tt_metal_b32_aggressive_2026-12-01T1835Z.json) |
+| tt-metal b32 default `performance` | aggregate throughput | **1106 tok/s** | **~362×** | [results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json](../results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json) |
 | **vLLM-TT offline** (256 prompts, max_seqs 32) | tqdm output / peak gen | **~917 / ~935 tok/s** | **~301× / ~307×** | [results/vllm_offline_b32_speed_2026-12-01T1825.json](../results/vllm_offline_b32_speed_2026-12-01T1825.json) |
 | tt-metal batch-1 | tok/s/user | **~40.5** | **~13×** | [TT_METAL_FASTPATH.md](TT_METAL_FASTPATH.md) (Nov 23) |
 | TensCUDA compile (`TENSCUDA_COMPILE=1`) | batch-1 warm | **~11–13** | **~4×** | [COMPATIBILITY.md](COMPATIBILITY.md) |
@@ -29,11 +30,13 @@ flowchart LR
   CPU["CPU ~3 tok/s"]
   Tens["TensCUDA ~12 tok/s ~4x"]
   Metal1["Metal b1 ~40 ~13x"]
-  Metal32["Metal b32 ~1106 ~362x"]
+  MetalDef["Metal b32 default ~1106"]
+  MetalAgg["Metal b32 aggressive ~1346"]
   Vllm["vLLM ~917 ~300x"]
   CPU --> Tens
   CPU --> Metal1
-  CPU --> Metal32
+  CPU --> MetalDef
+  CPU --> MetalAgg
   CPU --> Vllm
 ```
 

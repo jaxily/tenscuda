@@ -40,27 +40,32 @@ Already **~+2%** vs Nov 23 (1079) and **above** published TT table (1059.2).
 Artifacts: `results/tt_metal_b32_speed_2026-12-01T1825Z_postupdate.json`,
 `results/showcase_2026-12-01T1825Z.json`.
 
-## Phase 3 — deeper levers (investigated)
+## Phase 3 — aggressive decoder config (done)
 
-On **1×P150**, no cheap win past ~1106 today:
+Custom `--decoder_config_file` with **BFP4** on FF1/FF3/FF2/WQKV/WO, **BFP8** KV, **LOFI** matmuls:
 
-- Demo max batch is **32** (1/2/4/8/16/32); batch-64 needs multi-card DP
-- Already on `ModelOptimizations.performance` (BFP4 FF1/FF3)
-- Trace 64→128 MiB: flat
-- Newer demos (`llama31_8b_qb2`, `llama_3p1_8b_d_p`) need QuietBox / Galaxy meshes — not this host
-- Published TT table still **1059.2** @ b32; we are **above** it
+| Config | Aggregate | t/s/u | Δ vs default |
+|---|---:|---:|---:|
+| Default `performance` | 1105.77 | 34.56 | — |
+| **Aggressive BFP4/LOFI** | **1346.05** | **42.06** | **+240 (+22%)** |
 
-Further gains need TT kernel / BW utilization work upstream, or more cards — not config sweeps.
+Artifact: `results/tt_metal_b32_aggressive_2026-12-01T1835Z.json`  
+Config: `results/configs/aggressive_bfp4_decoder.json`  
+
+Smoke quality: generated text is coherent (condiments / Tokyo / etc.) — not a full top‑1 accuracy gate yet.
 
 ## Phase 4 — showcase freeze
 
-**Lead number:** metal batch-32 **~1106 tok/s** aggregate (34.56 t/s/u) on `c476b57637c`.  
-**Serve-shaped:** vLLM-TT offline **~917–935** tok/s.
+| Claim | Number | Notes |
+|---|---:|---|
+| **Tuned peak (lead)** | **~1346 tok/s** | aggressive decoder config |
+| Default metal `performance` | ~1106 tok/s | stock TT path |
+| vLLM-TT offline | ~917–935 tok/s | serve-shaped |
 
 ## Targets
 
 | Milestone | Aggregate | Status |
 |---|---:|---|
 | M1 reconfirm ≥1079 | **1106** | **hit** |
-| M2 ≥1200 | — | **not hit** on 1×P150 with current OSS |
-| M3 ≥1500 stretch | — | blocked on BW/kernel / multi-card |
+| M2 ≥1200 | **1346** | **hit** (aggressive quant) |
+| M3 ≥1500 stretch | — | still open; needs more BW/kernel headroom |

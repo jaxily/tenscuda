@@ -45,7 +45,8 @@ cd ~/tenscuda && bash scripts/run_tt_speed_showcase.sh
 
 | Path | Llama-3.1-8B | vs CPU (~3 tok/s) |
 |---|---:|---:|
-| **tt-metal batch-32** | **~1106 tok/s** aggregate | **~362×** |
+| **tt-metal b32 aggressive** | **~1346 tok/s** aggregate | **~441×** |
+| tt-metal b32 default | ~1106 tok/s | ~362× |
 | **vLLM-TT offline** (b32) | **~917 tok/s** | **~301×** |
 
 **Pitch + CUDA comparison:** **[docs/SHOWCASE_CUDA.md](docs/SHOWCASE_CUDA.md)**.  
