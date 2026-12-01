@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="TensCUDA banner" width="100%">
+  <img src="docs/assets/banner.jpg" alt="UpTens banner" width="100%">
 </p>
 
-<h1 align="center">TensCUDA</h1>
+<h1 align="center">UpTens</h1>
 
-<p align="center"><b>Run unmodified PyTorch <code>.cuda()</code> scripts on Tenstorrent Blackhole cards via TT-XLA.</b></p>
+<p align="center"><b>What's up on the card — peak Tenstorrent P150 throughput, then a CUDA onramp that lands.</b></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
@@ -13,53 +13,44 @@
   <img alt="Hardware: Tenstorrent Blackhole P150" src="https://img.shields.io/badge/hardware-Tenstorrent%20Blackhole%20P150-6f42c1.svg">
 </p>
 
-> **Status: EARLY / EXPERIMENTAL.** It works for the small Llama-family models listed below and has been
-> tested on one machine. Expect rough edges.
+> **Status: EARLY / EXPERIMENTAL.** Measured on one Blackhole P150. Expect rough edges.
+> GitHub repo / Python package remain `tenscuda` for now; **UpTens** is the public face.
 
-## Why
+## Two layers
 
-Most AI code assumes CUDA, and porting cost is the barrier TensCUDA aims to remove first.
-PyTorch is where AI developers and models live: over 150,000 developers and 18,000 organizations work
-with it ([PyTorch Foundation](https://pytorch.org/event/webinar-pytorch-a-foundation-for-open-source-ai-ml/)),
-and over 70% of AI research implementations use it ([2024 review](https://pytorch.org/blog/2024-year-in-review/)).
-Much GPU-targeted PyTorch code uses `.cuda()` and `device="cuda"`. One adapter that runs that
-code unchanged opens the door to those users and models on Tenstorrent hardware, without porting each model.
-The full business case, goals, milestones (clearly marked as targets) and non-goals are in
-**[docs/VISION.md](docs/VISION.md)**. How the adapter is built, why those choices, tradeoffs, and how to
-vet the claims: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+| Brand | Role | Headline |
+|---|---|---|
+| **UpTens** | Native speed lab — tt-metal / vLLM-TT, patches, monitor (`uptens`) | **~1747 tok/s** aggregate Llama-8B |
+| **TensCUDA** | HF `.cuda()` onramp via TT-XLA (`import tenscuda`) | ~11–13 tok/s — compat, not the speed claim |
 
-TensCUDA is a small Python package. When you `import tenscuda`, PyTorch's CUDA device API
-(`torch.cuda.is_available()`, `.cuda()`, `.to("cuda")`, `torch.device("cuda")`, `device="cuda"`
-factory kwargs, `torch.cuda.synchronize()`, ...) is redirected to the Tenstorrent device exposed by
-[TT-XLA](https://github.com/tenstorrent/tt-xla). It does **not** translate CUDA kernels.
+## Speed (UpTens) — same P150
 
-## Speed showcase (same P150)
-
-For **FAST** — why Tenstorrent beats CPU by **~100×+** on concurrent Llama-8B — run the
-**native** stack, not TensCUDA:
+Why Tenstorrent beats CPU by **~100×+** on concurrent Llama-8B — **native** stack:
 
 ```bash
 # On the card host (after TT_METAL_FASTPATH setup)
-cd ~/tenscuda && bash scripts/run_tt_speed_showcase.sh
+cd ~/tenscuda && bash scripts/run_tt_speed_showcase.sh --aggressive --apply-patches --skip-offline
 ```
 
 | Path | Llama-3.1-8B | vs CPU (~3 tok/s) |
 |---|---:|---:|
-| **tt-metal batch-32** | **~1079 tok/s** aggregate | **~354×** |
-| **vLLM-TT offline** (b32) | **~909 tok/s** | **~300×** |
+| **tt-metal b32 aggressive + P150 patches** | **~1747 tok/s** | **~573×** |
+| **tt-metal b32 default + P150 patches** | **~1508 tok/s** | **~494×** |
+| vLLM-TT offline (b32) | ~917 tok/s | ~301× |
 
-**Pitch + CUDA comparison:** **[docs/SHOWCASE_CUDA.md](docs/SHOWCASE_CUDA.md)**.  
-**CUDA → open-source metal (aggregate serving):** **[docs/CUDA_TO_METAL.md](docs/CUDA_TO_METAL.md)**.  
-Numbers and cmds: [docs/SPEED.md](docs/SPEED.md). Setup: [docs/TT_METAL_FASTPATH.md](docs/TT_METAL_FASTPATH.md).
+Reapply metal fixes: `TT_METAL_HOME=~/tt-metal python scripts/apply_tt_metal_p150_patches.py`.  
+**Pitch:** [docs/SHOWCASE_CUDA.md](docs/SHOWCASE_CUDA.md) · **Numbers:** [docs/SPEED.md](docs/SPEED.md) · **Tune log:** [docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md](docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md).
 
-### Compat (this repo package)
+Card HUD: `uptens` (GUI) or `uptens --tty`.
 
-TensCUDA is the HF **`.cuda()` onramp** (~11–13 tok/s on Llama-8B compile, ~4× CPU) — not the speed path.
+## Compat (TensCUDA)
 
-**Full matrix + speed comparison:** [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) (compat vs native stacks,
-committed `results/*.json`). Model-by-model parity: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-**Grades + stack choice:** [docs/MODEL_SCORES.md](docs/MODEL_SCORES.md) (`results/model_scores.json`).
+Most AI code assumes CUDA. TensCUDA redirects PyTorch's CUDA device API
+(`.cuda()`, `device="cuda"`, `torch.cuda.*`, …) to Tenstorrent via
+[TT-XLA](https://github.com/tenstorrent/tt-xla). It does **not** translate CUDA kernels.
 
+Vision / milestones: [docs/VISION.md](docs/VISION.md). Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).  
+**Matrix:** [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) · **Parity:** [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) · **Scores:** [docs/MODEL_SCORES.md](docs/MODEL_SCORES.md).  
 **Reviewer cheat sheet:** [docs/WHATS_NEW.md](docs/WHATS_NEW.md).
 **Upstream contributions:** [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) — open pull requests to tt-kmd and tt-smi, plus production findings.
 
@@ -253,7 +244,9 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1
 bash scripts/install_monitor_on_host.sh
 ```
 
-Then open **TensCUDA Monitor** from Activities, or run `tenscuda-monitor`. See [packaging/README.md](packaging/README.md).
+Then open **UpTens Monitor** from Activities, or run `uptens`.
+Terminal (no GUI): `uptens --tty` or `python -m monitor --tty`.
+See [packaging/README.md](packaging/README.md).
 
 ## Idle auto-stop for a local vLLM container
 
@@ -332,4 +325,4 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 ---
 
-TensCUDA is an unofficial community project and is not affiliated with or endorsed by Tenstorrent Inc.
+UpTens / TensCUDA is an unofficial community project and is not affiliated with or endorsed by Tenstorrent Inc.

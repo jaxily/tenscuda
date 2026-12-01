@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-01T17:59:49.949634+00:00",
+  "host": "tens",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "cpu_reference_tok_s": 3.05,
+  "runs": [
+    {
+      "path": "metal_b32",
+      "avg_ms_per_step": 29.1,
+      "tok_s_per_user": 34.36,
+      "tok_s_throughput": 1099.53,
+      "result": "PASSED",
+      "vs_cpu_tok_s": 3.05,
+      "vs_cpu_multiple": 360.5
+    }
+  ],
+  "logs": {
+    "metal_b32": "/tmp/tt_metal_b32_20261201T175733.log"
+  },
+  "headline_aggregate_tok_s": 1099.53
+}

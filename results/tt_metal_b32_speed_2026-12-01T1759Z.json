@@ -1,0 +1,14 @@
+{
+  "host": "tens",
+  "ts": "2026-12-01T1759Z",
+  "stack": "tt-metal ttt_compat",
+  "metal_sha": "4147e3762cc",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "batch": 32,
+  "avg_ms": 29.1,
+  "tok_s_user": 34.36,
+  "aggregate_tok_s": 1099.53,
+  "ttft_ms": 12.92,
+  "log": "/tmp/tt_metal_b32_20261201T175733.log",
+  "vs_nov23_1079": 1.0190268767377202
+}

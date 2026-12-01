@@ -1,0 +1,18 @@
+{
+  "path": "vllm_offline",
+  "engine_peak_generation_tok_s": 934.0,
+  "tqdm_output_tok_s_final": 916.3,
+  "tqdm_samples_tail": [
+    766.98,
+    788.82,
+    805.35,
+    916.3,
+    916.3
+  ],
+  "vs_cpu_tok_s": 3.05,
+  "vs_cpu_multiple": 306.2,
+  "tag": "b32_t64",
+  "max_seqs_in_batch": 32,
+  "trace_region_mb": 64,
+  "log": "/tmp/vllm_tune/vllm_tune_b32_t64_2026-12-01T1804.log"
+}

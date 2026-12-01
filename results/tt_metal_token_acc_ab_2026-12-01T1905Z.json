@@ -1,0 +1,23 @@
+{
+  "host": "tens",
+  "ts": "2026-12-01T1905Z",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "metal_sha": "c476b57637c",
+  "test": "ci-token-matching performance",
+  "note": "default pytest FAILED only on missing P150 centralized thresholds after reporting metrics; aggressive PASSED",
+  "default": {
+    "top1_pct": 91.0,
+    "top5_pct": 98.0,
+    "aggregate_tok_s_ref": 1105.77
+  },
+  "aggressive_bfp4_lofi": {
+    "top1_pct": 85.4,
+    "top5_pct": 96.6,
+    "aggregate_tok_s": 1346.05
+  },
+  "delta_pp": {
+    "top1": -5.6,
+    "top5": -1.4
+  },
+  "speedup": 1.2172965444893604
+}

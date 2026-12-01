@@ -1,0 +1,16 @@
+{
+  "host": "tens",
+  "ts": "2026-12-01T1835Z",
+  "stack": "tt-metal ttt_compat aggressive BFP4/LOFI decoder_config",
+  "metal_sha": "c476b57637c",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "batch": 32,
+  "avg_ms": 23.77,
+  "tok_s_user": 42.06,
+  "aggregate_tok_s": 1346.05,
+  "ttft_ms": 12.05,
+  "baseline_1106": 1105.77,
+  "delta_vs_baseline": 240.27999999999997,
+  "log": "/tmp/tt_metal_b32_aggressive.log",
+  "decoder_config": "/tmp/aggressive_bfp4_decoder.json"
+}

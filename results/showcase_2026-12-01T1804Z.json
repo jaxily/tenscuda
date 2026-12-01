@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-12-01T18:04:10.691783+00:00",
+  "host": "tens",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "cpu_reference_tok_s": 3.05,
+  "runs": [
+    {
+      "path": "metal_b32",
+      "avg_ms_per_step": 29.1,
+      "tok_s_per_user": 34.36,
+      "tok_s_throughput": 1099.53,
+      "result": "PASSED",
+      "vs_cpu_tok_s": 3.05,
+      "vs_cpu_multiple": 360.5
+    },
+    {
+      "path": "vllm_offline",
+      "engine_peak_generation_tok_s": 936.8,
+      "tqdm_output_tok_s_final": 918.78,
+      "tqdm_samples_tail": [
+        768.96,
+        790.99,
+        807.52,
+        918.78,
+        918.78
+      ],
+      "vs_cpu_tok_s": 3.05,
+      "vs_cpu_multiple": 307.1
+    }
+  ],
+  "logs": {
+    "metal_b32": "/tmp/tt_metal_b32_speed.log",
+    "vllm_offline": "/tmp/vllm_offline_b32_speed.log"
+  },
+  "headline_aggregate_tok_s": 1099.53
+}
