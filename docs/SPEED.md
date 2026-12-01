@@ -48,6 +48,19 @@ Root cause: HF id `Meta-Llama-3.1-8B` missed every `Llama-3.1-8B` P150 path (DRA
 **100× CPU** means **aggregate** tokens/s (many concurrent sequences). Single-user batch-1
 100× (~300 tok/s) is above metal and RTX 3090-class on one P150 — not the target.
 
+## GPT-OSS-20B (serve path, same P150)
+
+Not comparable to Llama **batch-32 metal** numbers — MoE hybrid model via **tt-model / vLLM-TT** only on this card today.
+
+| Profile | Metric (unique prompts, 128 tok) | Rate | Artifact |
+|---|---|---:|---|
+| **`p150-throughput`** (+ `max-num-batched-tokens 16384`) | aggregate @ c=32 unique | **~571 tok/s** | [gpt_oss_opt_matrix_2026-12-01T2222Z.json](../results/gpt_oss_opt_matrix_2026-12-01T2222Z.json) |
+| same | per-user @ c=1 | **~46 tok/s** | throughput profile |
+| **`p150` fused** | per-user @ c=1 | **~97 tok/s** (5× API warmup) | [gpt_oss_tune_p150_fused_warm5_2026-12-01T2132Z.json](../results/gpt_oss_tune_p150_fused_warm5_2026-12-01T2132Z.json) |
+
+Reproduce: [GPT_OSS_20B_SPEED_2026-12-01.md](GPT_OSS_20B_SPEED_2026-12-01.md).  
+Tune plan (Llama-analog levers): [GPT_OSS_TUNE_PLAN_2026-12-01.md](GPT_OSS_TUNE_PLAN_2026-12-01.md) — **profile/env first**; **gpt_oss/** source second; **no** Llama patch script.
+
 ## What to run for speed
 
 Separate checkout and venv from TensCUDA (see [TT_METAL_FASTPATH.md](TT_METAL_FASTPATH.md)).

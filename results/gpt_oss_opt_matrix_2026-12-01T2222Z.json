@@ -1,0 +1,312 @@
+{
+  "ts": "2026-12-01T2222Z",
+  "host": "tens",
+  "bundle": "jashansinghTT/gpt-oss-20b-blackhole-fast",
+  "experiments": [
+    {
+      "tag": "tp_std",
+      "profile": "p150-throughput",
+      "env_override": null,
+      "vllm_extra": [],
+      "levels": "1,8,32",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_tp_std_2026-12-01T2225Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 565.22
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 45.62
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 45.62,
+          "per_user_mean": 45.62,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 183.71,
+          "per_user_mean": 22.97,
+          "alive": true
+        },
+        {
+          "c": 32,
+          "aggregate_tok_s": 565.22,
+          "per_user_mean": 17.67,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "tp_batched_65k",
+      "profile": "p150-throughput",
+      "env_override": null,
+      "vllm_extra": [
+        "--max-num-batched-tokens",
+        "65536"
+      ],
+      "levels": "1,8,32",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_tp_batched_65k_2026-12-01T2229Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 564.6
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 45.62
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 45.62,
+          "per_user_mean": 45.62,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 191.97,
+          "per_user_mean": 24.0,
+          "alive": true
+        },
+        {
+          "c": 32,
+          "aggregate_tok_s": 564.6,
+          "per_user_mean": 17.65,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "tp_batched_16k",
+      "profile": "p150-throughput",
+      "env_override": null,
+      "vllm_extra": [
+        "--max-num-batched-tokens",
+        "16384"
+      ],
+      "levels": "1,8,32",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_tp_batched_16k_2026-12-01T2233Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 571.26
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 45.59
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 45.59,
+          "per_user_mean": 45.59,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 189.79,
+          "per_user_mean": 23.73,
+          "alive": true
+        },
+        {
+          "c": 32,
+          "aggregate_tok_s": 571.26,
+          "per_user_mean": 17.86,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "tp_maxseqs_24",
+      "profile": "p150-throughput",
+      "env_override": null,
+      "vllm_extra": [
+        "--max-num-seqs",
+        "24"
+      ],
+      "levels": "1,8,24",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_tp_maxseqs_24_2026-12-01T2236Z.json",
+      "best_aggregate": {
+        "concurrency": 24,
+        "aggregate_tok_s": 278.86
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 45.6
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 45.59,
+          "per_user_mean": 45.6,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 185.13,
+          "per_user_mean": 23.15,
+          "alive": true
+        },
+        {
+          "c": 24,
+          "aggregate_tok_s": 278.86,
+          "per_user_mean": 11.62,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "hybrid_fused_env",
+      "profile": "p150-throughput",
+      "env_override": {
+        "GPT_OSS_20B_FUSED_B1": "1",
+        "GPT_OSS_20B_FUSED_B1_TP1": "1",
+        "GPT_OSS_20B_TP1_ND_EXPERTS": "0",
+        "TT_MODEL_PROFILE": "p150-throughput"
+      },
+      "vllm_extra": [],
+      "levels": "1,8,32",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_hybrid_fused_env_2026-12-01T2240Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 570.96
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 45.56
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 45.56,
+          "per_user_mean": 45.56,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 190.95,
+          "per_user_mean": 23.88,
+          "alive": true
+        },
+        {
+          "c": 32,
+          "aggregate_tok_s": 570.96,
+          "per_user_mean": 17.85,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "hybrid_fused_balanced_nd",
+      "profile": "p150-throughput",
+      "env_override": {
+        "GPT_OSS_20B_FUSED_B1": "1",
+        "GPT_OSS_20B_FUSED_B1_TP1": "1",
+        "GPT_OSS_20B_TP1_ND_EXPERTS": "balanced",
+        "TT_MODEL_PROFILE": "p150-throughput"
+      },
+      "vllm_extra": [],
+      "levels": "1,8,32",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_hybrid_fused_balanced_nd_2026-12-01T2245Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 531.24
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 96.75
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 96.73,
+          "per_user_mean": 96.75,
+          "alive": true
+        },
+        {
+          "c": 8,
+          "aggregate_tok_s": 178.66,
+          "per_user_mean": 22.34,
+          "alive": true
+        },
+        {
+          "c": 32,
+          "aggregate_tok_s": 531.24,
+          "per_user_mean": 16.61,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "fused_c1",
+      "profile": "p150",
+      "env_override": null,
+      "vllm_extra": [],
+      "levels": "1,4",
+      "shared_prompt": false,
+      "ladder_json": "gpt_oss_opt_fused_c1_2026-12-01T2249Z.json",
+      "best_aggregate": {
+        "concurrency": 4,
+        "aggregate_tok_s": 103.01
+      },
+      "best_per_user": {
+        "concurrency": 1,
+        "per_user_tok_s_mean": 96.71
+      },
+      "runs": [
+        {
+          "c": 1,
+          "aggregate_tok_s": 96.69,
+          "per_user_mean": 96.71,
+          "alive": true
+        },
+        {
+          "c": 4,
+          "aggregate_tok_s": 103.01,
+          "per_user_mean": 25.76,
+          "alive": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "tag": "tp_cached_c32",
+      "profile": "p150-throughput",
+      "env_override": null,
+      "vllm_extra": [],
+      "levels": "32",
+      "shared_prompt": true,
+      "ladder_json": "gpt_oss_opt_tp_cached_c32_2026-12-01T2253Z.json",
+      "best_aggregate": {
+        "concurrency": 32,
+        "aggregate_tok_s": 853.85
+      },
+      "best_per_user": {
+        "concurrency": 32,
+        "per_user_tok_s_mean": 26.71
+      },
+      "runs": [
+        {
+          "c": 32,
+          "aggregate_tok_s": 853.85,
+          "per_user_mean": 26.71,
+          "alive": true
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "ts": "2026-11-27T2054Z",
+  "host": "tens",
+  "base_url": "http://127.0.0.1:20000/v1",
+  "model": "openai/gpt-oss-20b",
+  "max_tokens": 64,
+  "prompt_chars": 22,
+  "graphrag_prompt": false,
+  "levels": [
+    1,
+    2,
+    4
+  ],
+  "initial_health": {
+    "ok": true,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "model_ids": [
+      "openai/gpt-oss-20b"
+    ],
+    "raw": {
+      "object": "list",
+      "data": [
+        {
+          "id": "openai/gpt-oss-20b",
+          "object": "model",
+          "created": 1795812882,
+          "owned_by": "vllm",
+          "root": "/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee",
+          "parent": null,
+          "max_model_len": 131072,
+          "permission": [
+            {
+              "id": "modelperm-85fba03896b07c67",
+              "object": "model_permission",
+              "created": 1795812882,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "concurrency": 1,
+      "wall_s": 2.114,
+      "ok": 1,
+      "fail": 0,
+      "health_before": {
+        "ok": true,
+        "error": null
+      },
+      "health_after": {
+        "ok": true,
+        "error": null
+      },
+      "engine_alive_after": true,
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 2.113,
+          "completion_tokens": 44,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 2.696,
+      "ok": 2,
+      "fail": 0,
+      "health_before": {
+        "ok": true,
+        "error": null
+      },
+      "health_after": {
+        "ok": true,
+        "error": null
+      },
+      "engine_alive_after": true,
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 2.696,
+          "completion_tokens": 35,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        },
+        {
+          "idx": 1,
+          "ok": true,
+          "elapsed_s": 2.696,
+          "completion_tokens": 35,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 3.566,
+      "ok": 4,
+      "fail": 0,
+      "health_before": {
+        "ok": true,
+        "error": null
+      },
+      "health_after": {
+        "ok": true,
+        "error": null
+      },
+      "engine_alive_after": true,
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 3.566,
+          "completion_tokens": 41,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        },
+        {
+          "idx": 1,
+          "ok": true,
+          "elapsed_s": 3.566,
+          "completion_tokens": 41,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        },
+        {
+          "idx": 2,
+          "ok": true,
+          "elapsed_s": 3.565,
+          "completion_tokens": 41,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        },
+        {
+          "idx": 3,
+          "ok": true,
+          "elapsed_s": 3.565,
+          "completion_tokens": 41,
+          "prompt_tokens": 72,
+          "finish_reason": "stop",
+          "content_chars": 2
+        }
+      ]
+    }
+  ],
+  "max_stable_concurrency": 4,
+  "first_dead_at": null,
+  "final_health": {
+    "ok": true,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "model_ids": [
+      "openai/gpt-oss-20b"
+    ],
+    "raw": {
+      "object": "list",
+      "data": [
+        {
+          "id": "openai/gpt-oss-20b",
+          "object": "model",
+          "created": 1795812897,
+          "owned_by": "vllm",
+          "root": "/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee",
+          "parent": null,
+          "max_model_len": 131072,
+          "permission": [
+            {
+              "id": "modelperm-b7435de52f18e237",
+              "object": "model_permission",
+              "created": 1795812897,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -56,6 +56,8 @@ Tok/s = completion tokens / wall (includes Harmony analysis tokens). Useful JSON
 - Concurrency **≥4**: EngineCore internal error → container exit; required `tt serve` restart.
 - Long GraphRAG extracts: timeouts / truncated JSON when `max_tokens` too low or client timeout 180 s.
 
+**Follow-up 2026-11-27:** ladder + 5-wave soak at **c=4 did not reproduce** EngineCore death on the live container; Docker `unhealthy` is a false positive (HEALTHCHECK probes `:8000`, API is `:20000`). See [GPT_OSS_CONCURRENCY_STABILIZE_tens_2026-11-27.md](GPT_OSS_CONCURRENCY_STABILIZE_tens_2026-11-27.md).
+
 ## Reproduce
 
 ```bash

@@ -1,0 +1,219 @@
+{
+  "ts": "2026-12-01T1731Z",
+  "host": "tens",
+  "base_url": "http://127.0.0.1:20000/v1",
+  "model": "openai/gpt-oss-20b",
+  "max_tokens": 128,
+  "prompt_chars": 121,
+  "unique_prompt": true,
+  "levels": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "initial_health": {
+    "ok": true,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "model_ids": [
+      "openai/gpt-oss-20b"
+    ]
+  },
+  "warmup": [
+    {
+      "concurrency": 1,
+      "wall_s": 1.319,
+      "ok": 1,
+      "fail": 0,
+      "completion_tokens_total": 128,
+      "aggregate_tok_s": 97.01,
+      "per_user_tok_s_mean": 97.06,
+      "per_user_tok_s_median": 97.06,
+      "per_user_tok_s_min": 97.06,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 1.319,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 97.06
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "concurrency": 1,
+      "wall_s": 1.319,
+      "ok": 1,
+      "fail": 0,
+      "completion_tokens_total": 128,
+      "aggregate_tok_s": 97.04,
+      "per_user_tok_s_mean": 97.06,
+      "per_user_tok_s_median": 97.06,
+      "per_user_tok_s_min": 97.06,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 1.319,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 97.06
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 4.42,
+      "ok": 2,
+      "fail": 0,
+      "completion_tokens_total": 256,
+      "aggregate_tok_s": 57.92,
+      "per_user_tok_s_mean": 28.96,
+      "per_user_tok_s_median": 28.96,
+      "per_user_tok_s_min": 28.96,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 4.42,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 28.96
+        },
+        {
+          "idx": 1,
+          "ok": true,
+          "elapsed_s": 4.42,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 28.96
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 13.812,
+      "ok": 0,
+      "fail": 4,
+      "completion_tokens_total": 0,
+      "aggregate_tok_s": 0.0,
+      "per_user_tok_s_mean": null,
+      "per_user_tok_s_median": null,
+      "per_user_tok_s_min": null,
+      "engine_alive_after": false,
+      "health_after": {
+        "ok": false,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "error": "ConnectionResetError: [Errno 104] Connection reset by peer"
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": false,
+          "elapsed_s": 13.811,
+          "error": "RemoteDisconnected: Remote end closed connection without response",
+          "tok_s": 0.0
+        },
+        {
+          "idx": 1,
+          "ok": false,
+          "elapsed_s": 13.811,
+          "error": "RemoteDisconnected: Remote end closed connection without response",
+          "tok_s": 0.0
+        },
+        {
+          "idx": 2,
+          "ok": false,
+          "elapsed_s": 13.811,
+          "error": "RemoteDisconnected: Remote end closed connection without response",
+          "tok_s": 0.0
+        },
+        {
+          "idx": 3,
+          "ok": false,
+          "elapsed_s": 13.81,
+          "error": "RemoteDisconnected: Remote end closed connection without response",
+          "tok_s": 0.0
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    }
+  ],
+  "best_aggregate": {
+    "concurrency": 1,
+    "aggregate_tok_s": 97.04
+  },
+  "best_per_user": {
+    "concurrency": 1,
+    "per_user_tok_s_mean": 97.06
+  },
+  "final_health": {
+    "ok": false,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "error": "ConnectionResetError: [Errno 104] Connection reset by peer"
+  }
+}
