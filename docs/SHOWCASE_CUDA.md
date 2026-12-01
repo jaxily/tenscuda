@@ -7,7 +7,7 @@ TensCUDA (~11 tok/s on Llama-8B) is for “my `.cuda()` script runs.” **This p
 
 ## 30-second talk track
 
-1. Same Llama-3.1-8B on one P150: CPU decode is ~3 tok/s; **native batch-32 hits ~1000 tok/s aggregate** — **~350× CPU**.
+1. Same Llama-3.1-8B on one P150: CPU decode is ~3 tok/s; **native batch-32 hits ~1106 tok/s aggregate** — **~362× CPU** (Dec 1 freeze; above TT’s published 1059).
 2. That is **vLLM-class concurrent serving** (32 sequences), not a single Python loop.
 3. Single-user batch-1 on metal is **~40 tok/s**, in the same ballpark as **RTX 3090 FP16** (~45–62 tok/s) for this model class — not a universal “beat every CUDA GPU” claim.
 4. Arbitrary Hugging Face models still need **TensCUDA** or porting; **supported Llama paths use vLLM-TT** for volume.
@@ -35,18 +35,19 @@ Re-parse existing logs only:
 bash scripts/run_tt_speed_showcase.sh --quick
 ```
 
-## Headline numbers (measured P150, Nov 23, 2026)
+## Headline numbers (measured P150, Dec 1, 2026)
 
 CPU reference (matrix bf16 greedy): **~3.05 tok/s**.
 
 | Scenario | Metric | Rate | vs CPU |
 |---|---|---:|---:|
-| **tt-metal batch-32** | aggregate throughput | **~1079 tok/s** | **~354×** |
-| **vLLM-TT offline** (32 concurrent) | aggregate / peak gen | **~909 / ~927 tok/s** | **~298–304×** |
+| **tt-metal batch-32** | aggregate throughput | **~1106 tok/s** | **~362×** |
+| **vLLM-TT offline** (32 concurrent) | aggregate / peak gen | **~917 / ~935 tok/s** | **~301–307×** |
 | **tt-metal batch-1** | tok/s/user | **~40.5** | **~13×** |
 | TensCUDA compile (compat) | batch-1 | ~11–13 | ~4× |
 
-Artifacts: [SPEED.md](SPEED.md), `results/tt_metal_b32_speed_*.json`, `results/vllm_offline_b32_speed_*.json`, `results/showcase_*.json`.
+Artifacts: [SPEED.md](SPEED.md), [THROUGHPUT_TUNE_PLAN_2026-12-01.md](THROUGHPUT_TUNE_PLAN_2026-12-01.md),
+`results/showcase_2026-12-01T1825Z.json`.
 
 ## Fair comparison vs CUDA
 
