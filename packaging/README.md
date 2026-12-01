@@ -1,8 +1,9 @@
 # Packaging
 
-## TensCUDA Monitor (`.deb`)
+## UpTens Monitor (`.deb`)
 
-Builds an Ubuntu/Debian package for the card monitor GUI only (not the full TensCUDA/TT-XLA stack).
+Builds an Ubuntu/Debian package for the card monitor GUI (`uptens`) only — not the full
+TensCUDA/TT-XLA compat stack.
 
 ```bash
 # on Ubuntu 24.04 (e.g. the card host)
@@ -13,7 +14,7 @@ sudo apt install ./dist/tenscuda-monitor_0.1.0_all.deb
 # or: sudo dpkg -i dist/tenscuda-monitor_0.1.0_all.deb
 ```
 
-Then open **TensCUDA Monitor** from Activities, or run `uptens`.
+Then open **UpTens Monitor** from Activities, or run `uptens`.
 Terminal UI (SSH-friendly): `uptens --tty`.
 
 Tok/s / model activity requires TensCUDA on the same machine (activity JSONL under `~/.cache/tenscuda/`).

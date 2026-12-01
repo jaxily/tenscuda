@@ -77,8 +77,25 @@ Decoder sweep (`results/tt_metal_decoder_sweep_2026-12-01T1907Z.json`):
 | aggressive_bfp4_kv | 1374 | **62.0%** | 80.2% |
 
 **Lead showcase:** aggressive_bfp4_lofi (~1345, top1 85.4%).  
-**Do not ship** BFP4 KV — accuracy cliff.  
-**M3 ≥1500** still open without a better accuracy path.
+**Do not ship** BFP4 KV — accuracy cliff.
+
+## Phase 5 — source/kernel push (done) → **1747 / 1508**
+
+Engineer findings on single P150:
+
+1. **HF name bug (biggest win):** `unsloth/Meta-Llama-3.1-8B-Instruct` → base `Meta-Llama-3.1-8B`, so every `Llama-3.1-8B` P150 special-case was skipped (DRAM readers stayed at 1, prefill chunk fell back to 4×1024).
+2. **Prefill table:** no `P150` entry → chunk 4096; patched to 64 → **65536**.
+3. **DRAM readers:** unlock + raise to **3** (HW fatal if >3).
+4. **DRAM prefetcher:** L1 gate was false at ring=16; unlocking ring=64 enables Prefetcher but matmul `num_to_coregrid(64)` ≠ custom sender/receiver map → global-CB fatal. **Not shippable on 1-chip yet.**
+
+| Config | Pre-patch | **Post-patch** | Δ |
+|---|---:|---:|---:|
+| Aggressive BFP4/LOFI | 1345 | **1747** | **+402 (+30%)** |
+| Default `performance` | 1106 | **1508** | **+402 (+36%)** |
+
+Artifacts: `results/tt_metal_mw_aggressive_meta_workers4_2026-12-01T1942Z.json`,
+`results/tt_metal_mw_default_meta_workers4_2026-12-01T1942Z.json`.  
+Reapply: `TT_METAL_HOME=~/tt-metal python scripts/apply_tt_metal_p150_patches.py`.
 
 ## Targets
 
@@ -86,4 +103,4 @@ Decoder sweep (`results/tt_metal_decoder_sweep_2026-12-01T1907Z.json`):
 |---|---:|---|
 | M1 reconfirm ≥1079 | **1106** | **hit** |
 | M2 ≥1200 | **1345** | **hit** (aggressive quant, top1 85.4%) |
-| M3 ≥1500 stretch | 1374 attempted | **blocked** — BFP4 KV destroys accuracy |
+| M3 ≥1500 stretch | **1508** default / **1747** aggressive | **hit** (source patches; default keeps quality path) |

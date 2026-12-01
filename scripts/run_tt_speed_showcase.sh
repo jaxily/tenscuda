@@ -15,6 +15,7 @@ RUN_SERVE=0
 SKIP_METAL=0
 SKIP_OFFLINE=0
 QUICK=0
+APPLY_PATCHES=0
 DECODER_CONFIG="${SHOWCASE_DECODER_CONFIG:-}"
 METAL_TIMEOUT="${SHOWCASE_METAL_TIMEOUT:-1800}"
 
@@ -27,9 +28,11 @@ Usage: run_tt_speed_showcase.sh [OPTIONS]
   --quick       skip metal pytest; parse existing /tmp logs only
   --skip-metal
   --skip-offline
-  --aggressive  metal b32 with results/configs/aggressive_bfp4_lofi.json (~1346 tok/s class)
+  --aggressive  metal b32 with results/configs/aggressive_bfp4_lofi.json (~1747 tok/s w/ P150 patches)
   --decoder-config PATH
                 pass --decoder_config_file to metal pytest
+  --apply-patches
+                run scripts/apply_tt_metal_p150_patches.py before metal (Meta→Llama + DRAM×3)
 
 Env: TT_METAL_HOME, HF_MODEL, MESH_DEVICE, SHOWCASE_CPU_REF_TOK_S (default 3.05),
      SHOWCASE_DECODER_CONFIG, SHOWCASE_METAL_TIMEOUT (default 1800)
@@ -46,6 +49,7 @@ while [[ $# -gt 0 ]]; do
       DECODER_CONFIG="$REPO_ROOT/results/configs/aggressive_bfp4_lofi.json"
       shift
       ;;
+    --apply-patches) APPLY_PATCHES=1; shift ;;
     --decoder-config)
       DECODER_CONFIG="$2"
       shift 2
@@ -73,6 +77,11 @@ source "$TT_METAL/python_env/bin/activate"
 export TT_METAL_HOME="$TT_METAL" PYTHONPATH="$TT_METAL" HF_MODEL="$MODEL" MESH_DEVICE="$MESH"
 
 if [[ "$QUICK" -eq 0 && "$SKIP_METAL" -eq 0 ]]; then
+  if [[ "$APPLY_PATCHES" -eq 1 ]]; then
+    echo "=== Apply P150 Llama-8B source patches (Meta→Llama + DRAM×3 + prefill) ==="
+    TT_METAL_HOME="$TT_METAL" "$TT_METAL/python_env/bin/python" \
+      "$REPO_ROOT/scripts/apply_tt_metal_p150_patches.py"
+  fi
   # Ensure named presets exist (idempotent).
   "$TT_METAL/python_env/bin/python" "$REPO_ROOT/scripts/gen_decoder_precision_configs.py" \
     --out-dir "$REPO_ROOT/results/configs" >/dev/null || true

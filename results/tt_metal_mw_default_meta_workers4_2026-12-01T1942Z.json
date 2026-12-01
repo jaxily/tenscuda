@@ -1,0 +1,14 @@
+{
+  "host": "tens",
+  "ts": "2026-12-01T1942Z",
+  "tag": "default_meta_workers4",
+  "rc": 0,
+  "avg_ms": 21.22,
+  "tok_s_user": 47.12,
+  "aggregate_tok_s": 1507.91,
+  "ttft_ms": 41.73,
+  "max_prefill_chunk_size": 65536,
+  "base_model_name": "Llama-3.1-8B",
+  "dram_workers_seen": [],
+  "log": "/tmp/metal_mw_default_meta_workers4.log"
+}
