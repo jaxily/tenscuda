@@ -1,0 +1,222 @@
+{
+  "ts": "2026-12-01T1750Z",
+  "host": "tens",
+  "base_url": "http://127.0.0.1:20000/v1",
+  "model": "openai/gpt-oss-20b",
+  "max_tokens": 128,
+  "prompt_chars": 121,
+  "unique_prompt": true,
+  "levels": [
+    1,
+    2,
+    3
+  ],
+  "initial_health": {
+    "ok": true,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "model_ids": [
+      "openai/gpt-oss-20b"
+    ]
+  },
+  "warmup": [
+    {
+      "concurrency": 1,
+      "wall_s": 4.673,
+      "ok": 1,
+      "fail": 0,
+      "completion_tokens_total": 128,
+      "aggregate_tok_s": 27.39,
+      "per_user_tok_s_mean": 27.4,
+      "per_user_tok_s_median": 27.4,
+      "per_user_tok_s_min": 27.4,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 4.671,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 27.4
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "concurrency": 1,
+      "wall_s": 2.804,
+      "ok": 1,
+      "fail": 0,
+      "completion_tokens_total": 128,
+      "aggregate_tok_s": 45.64,
+      "per_user_tok_s_mean": 45.65,
+      "per_user_tok_s_median": 45.65,
+      "per_user_tok_s_min": 45.65,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 2.804,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 45.65
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 4.064,
+      "ok": 2,
+      "fail": 0,
+      "completion_tokens_total": 256,
+      "aggregate_tok_s": 63.0,
+      "per_user_tok_s_mean": 31.5,
+      "per_user_tok_s_median": 31.5,
+      "per_user_tok_s_min": 31.5,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 4.063,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 31.5
+        },
+        {
+          "idx": 1,
+          "ok": true,
+          "elapsed_s": 4.063,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 31.5
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    },
+    {
+      "concurrency": 3,
+      "wall_s": 5.253,
+      "ok": 3,
+      "fail": 0,
+      "completion_tokens_total": 384,
+      "aggregate_tok_s": 73.1,
+      "per_user_tok_s_mean": 24.37,
+      "per_user_tok_s_median": 24.37,
+      "per_user_tok_s_min": 24.37,
+      "engine_alive_after": true,
+      "health_after": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      },
+      "results": [
+        {
+          "idx": 0,
+          "ok": true,
+          "elapsed_s": 5.252,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 24.37
+        },
+        {
+          "idx": 1,
+          "ok": true,
+          "elapsed_s": 5.252,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 24.37
+        },
+        {
+          "idx": 2,
+          "ok": true,
+          "elapsed_s": 5.252,
+          "completion_tokens": 128,
+          "prompt_tokens": 102,
+          "finish_reason": "length",
+          "content_chars": 0,
+          "tok_s": 24.37
+        }
+      ],
+      "health_before": {
+        "ok": true,
+        "url": "http://127.0.0.1:20000/v1/models",
+        "model_ids": [
+          "openai/gpt-oss-20b"
+        ]
+      }
+    }
+  ],
+  "best_aggregate": {
+    "concurrency": 3,
+    "aggregate_tok_s": 73.1
+  },
+  "best_per_user": {
+    "concurrency": 1,
+    "per_user_tok_s_mean": 45.65
+  },
+  "final_health": {
+    "ok": true,
+    "url": "http://127.0.0.1:20000/v1/models",
+    "model_ids": [
+      "openai/gpt-oss-20b"
+    ]
+  }
+}

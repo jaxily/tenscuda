@@ -1,0 +1,79 @@
+{
+  "runs": [
+    {
+      "tag": "none",
+      "patch_mode": "none",
+      "decoder_config": null,
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1103.38,
+      "tok_s_user": 34.48,
+      "ttft_ms": 12.81,
+      "max_prefill_chunk_size": 4096,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/none.log"
+    },
+    {
+      "tag": "meta",
+      "patch_mode": "meta",
+      "decoder_config": null,
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1508.79,
+      "tok_s_user": 47.15,
+      "ttft_ms": 41.82,
+      "max_prefill_chunk_size": 4096,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/meta.log"
+    },
+    {
+      "tag": "meta_prefill",
+      "patch_mode": "meta_prefill",
+      "decoder_config": null,
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1504.83,
+      "tok_s_user": 47.03,
+      "ttft_ms": 41.77,
+      "max_prefill_chunk_size": 65536,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/meta_prefill.log"
+    },
+    {
+      "tag": "full",
+      "patch_mode": "full",
+      "decoder_config": null,
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1504.52,
+      "tok_s_user": 47.02,
+      "ttft_ms": 41.77,
+      "max_prefill_chunk_size": 65536,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/full.log"
+    },
+    {
+      "tag": "none_aggressive",
+      "patch_mode": "none",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json",
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1343.73,
+      "tok_s_user": 41.99,
+      "ttft_ms": 12.08,
+      "max_prefill_chunk_size": 4096,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/none_aggressive.log"
+    },
+    {
+      "tag": "full_aggressive",
+      "patch_mode": "full",
+      "decoder_config": "/home/jake/tenscuda/results/configs/aggressive_bfp4_lofi.json",
+      "pytest_rc": 0,
+      "aggregate_tok_s": 1747.99,
+      "tok_s_user": 54.62,
+      "ttft_ms": 39.5,
+      "max_prefill_chunk_size": 65536,
+      "base_model_name": "unsloth/Meta-Llama-3.1-8B",
+      "log": "/tmp/llama_p150_matrix_2026-12-01T2153Z/full_aggressive.log"
+    }
+  ],
+  "ts": "",
+  "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "host": "tens"
+}

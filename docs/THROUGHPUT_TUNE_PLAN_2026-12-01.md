@@ -97,6 +97,19 @@ Artifacts: `results/tt_metal_mw_aggressive_meta_workers4_2026-12-01T1942Z.json`,
 `results/tt_metal_mw_default_meta_workers4_2026-12-01T1942Z.json`.  
 Reapply: `TT_METAL_HOME=~/tt-metal python scripts/apply_tt_metal_p150_patches.py`.
 
+## Phase 5b — factorial email checks (done)
+
+`bash scripts/run_llama_p150_check_matrix.sh` on **tens** (2026-12-01T2153Z):
+
+| Layer | default agg | aggressive agg |
+|---|---:|---:|
+| stock (root cause) | **1103** | **1344** |
+| Meta→Llama only | **1509** | — |
+| + P150 prefill 64K | 1505 | — |
+| full (+ DRAM 3→2) | 1505 | **1748** |
+
+See [LLAMA_P150_CHECK_MATRIX_2026-12-01.md](LLAMA_P150_CHECK_MATRIX_2026-12-01.md).
+
 ## Targets
 
 | Milestone | Aggregate | Status |
