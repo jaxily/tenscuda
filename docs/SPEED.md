@@ -58,8 +58,9 @@ Not comparable to Llama **batch-32 metal** numbers — MoE hybrid model via **tt
 | same | per-user @ c=1 | **~46 tok/s** | throughput profile |
 | **`p150` fused** | per-user @ c=1 | **~97 tok/s** (5× API warmup) | [gpt_oss_tune_p150_fused_warm5_2026-12-01T2132Z.json](../results/gpt_oss_tune_p150_fused_warm5_2026-12-01T2132Z.json) |
 
-Reproduce: [GPT_OSS_20B_SPEED_2026-12-01.md](GPT_OSS_20B_SPEED_2026-12-01.md).  
-Tune plan (Llama-analog levers): [GPT_OSS_TUNE_PLAN_2026-12-01.md](GPT_OSS_TUNE_PLAN_2026-12-01.md) — **profile/env first**; **gpt_oss/** source second; **no** Llama patch script.
+**Doc hub:** [GPT_OSS.md](GPT_OSS.md) · Scrub: [GPT_OSS_OPT_SCRUB_2026-12-01.md](GPT_OSS_OPT_SCRUB_2026-12-01.md) · Plan: [GPT_OSS_TUNE_PLAN_2026-12-01.md](GPT_OSS_TUNE_PLAN_2026-12-01.md).
+
+Llama factorial checks (separate model): [LLAMA_P150_CHECK_MATRIX_2026-12-01.md](LLAMA_P150_CHECK_MATRIX_2026-12-01.md).
 
 ## What to run for speed
 

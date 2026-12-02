@@ -1,4 +1,30 @@
-# What's new (Nov 23, 2026)
+# What's new
+
+## Dec 1, 2026 — Llama-8B P150 + gpt-oss-20b serve
+
+### Llama-8B (tt-metal)
+
+| Milestone | Aggregate | Notes |
+|---|---:|---|
+| Stock + Meta HF id | **1103** | Root-cause baseline |
+| Meta→Llama patch | **1509** | ~all default gain from alias |
+| + aggressive BFP4/LOFI | **1748** | [check matrix](LLAMA_P150_CHECK_MATRIX_2026-12-01.md) |
+
+Tools: `scripts/run_llama_p150_check_matrix.sh`, `apply_tt_metal_p150_patches_selective.py`, upstream PR [#67991](https://github.com/tenstorrent/tt-metal/pull/67991).
+
+### gpt-oss-20b (vLLM-TT serve)
+
+| Workload | tok/s | Doc |
+|---|---:|---|
+| Unique @ c=32 (tuned serve) | **571** | [GPT_OSS_OPT_SCRUB](GPT_OSS_OPT_SCRUB_2026-12-01.md) |
+| Single user fused | **~97** | warmup 5× |
+| Prefix-cache @ c=32 | **~854** | shared-prompt ladder |
+
+Hub: [GPT_OSS.md](GPT_OSS.md) · `scripts/gpt_oss_full_optimize.py`
+
+---
+
+## Nov 23, 2026
 
 Highlights for reviewers and demos — all numbers have committed JSON under `results/`.
 

@@ -39,7 +39,7 @@ cd ~/tenscuda && bash scripts/run_tt_speed_showcase.sh --aggressive --apply-patc
 | vLLM-TT offline (b32) | ~917 tok/s | ~301× |
 
 Reapply metal fixes: `TT_METAL_HOME=~/tt-metal python scripts/apply_tt_metal_p150_patches.py`.  
-**Pitch:** [docs/SHOWCASE_CUDA.md](docs/SHOWCASE_CUDA.md) · **Numbers:** [docs/SPEED.md](docs/SPEED.md) · **Tune log:** [docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md](docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md).
+**Pitch:** [docs/SHOWCASE_CUDA.md](docs/SHOWCASE_CUDA.md) · **Numbers:** [docs/SPEED.md](docs/SPEED.md) · **Llama tune:** [docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md](docs/THROUGHPUT_TUNE_PLAN_2026-12-01.md) · **gpt-oss-20b:** [docs/GPT_OSS.md](docs/GPT_OSS.md) (scrub: **571 tok/s** unique @ c=32).
 
 Card HUD: `uptens` (GUI) or `uptens --tty`.
 

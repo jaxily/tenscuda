@@ -1,0 +1,589 @@
+{
+  "host": "tens",
+  "mesh": [
+    1,
+    1
+  ],
+  "banks": 8,
+  "expert_dtype": "bfp8",
+  "reps": 48,
+  "timing": [
+    {
+      "op": "qkv",
+      "readers": 1,
+      "us": 34.17316656850744,
+      "gbs": 463.5590315648027
+    },
+    {
+      "op": "qkv",
+      "readers": 2,
+      "us": 33.6636458087014,
+      "gbs": 470.5752933006838
+    },
+    {
+      "op": "qkv",
+      "readers": 4,
+      "us": 39.098770988251395,
+      "gbs": 405.1605613066475
+    },
+    {
+      "op": "o_proj",
+      "readers": 1,
+      "us": 32.26672924938612,
+      "gbs": 417.57538843997776
+    },
+    {
+      "op": "o_proj",
+      "readers": 2,
+      "us": 29.735562444936175,
+      "gbs": 453.1204689654196
+    },
+    {
+      "op": "o_proj",
+      "readers": 3,
+      "us": 66.19629160316738,
+      "gbs": 203.54300329650644
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 1,
+      "us": 41.11877084748509,
+      "packet_bytes": 14144
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 2,
+      "error": "3 pairs per bank do not split over 2 readers"
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 3,
+      "us": 42.42649993102532,
+      "packet_bytes": 14144
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 4,
+      "error": "3 pairs per bank do not split over 4 readers"
+    },
+    {
+      "op": "expert_down",
+      "readers": 1,
+      "us": 23.36316659542111,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 2,
+      "us": 23.406374869712938,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 3,
+      "us": 24.64335405723735,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 4,
+      "us": 25.94191664684331,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.4993328427275,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 25.484583602519706,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.698082900916535,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 28.942165954504162,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 25.560583405119058,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 22.91624938758711,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 53.95575014214652,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 54.19208294673202,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "boundary_tp1",
+      "us": 4.232416661883083,
+      "sites_per_layer": 2,
+      "note": "attn site; moe site same cost @ TP1"
+    },
+    {
+      "op": "router",
+      "readers": 1,
+      "experts": 32,
+      "top_k": 4,
+      "us": 5.817541629464055
+    },
+    {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.3629167339143,
+      "path": "DecodeTerminal.lm_head"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1221.1330837696248,
+      "path": "LinearStream"
+    },
+    {
+      "op": "rope_fused_qk",
+      "pos": 128,
+      "us": 225.6362495245412,
+      "method": "sync"
+    },
+    {
+      "op": "rope_fused_qk",
+      "pos": 2048,
+      "us": 226.95383328634003,
+      "method": "sync"
+    },
+    {
+      "op": "kv_fused_update",
+      "pos": 128,
+      "us": 10.186499518264705,
+      "method": "sync",
+      "path": "full_attention_layers"
+    },
+    {
+      "op": "kv_split_update",
+      "pos": 128,
+      "error": "TT_FATAL @ /opt/tt-metal/ttnn/cpp/ttnn/operations/experimental/paged_cache/device/update_cache/paged_update_cache_device_operation.cpp:255: input_tensor.is_sharded()\ninfo:\nExpect input_tensor to be sharded\nbacktrace:\n --- /opt/tt-metal/build/lib/_ttnncpp.so(+0xa1b4e9) [0x71e09c1474e9]\n --- ttnn::exp"
+    },
+    {
+      "op": "kv_fused_update",
+      "pos": 2048,
+      "us": 10.10383372583116,
+      "method": "sync",
+      "path": "full_attention_layers"
+    },
+    {
+      "op": "kv_split_update",
+      "pos": 2048,
+      "error": "TT_FATAL @ /opt/tt-metal/ttnn/cpp/ttnn/operations/experimental/paged_cache/device/update_cache/paged_update_cache_device_operation.cpp:255: input_tensor.is_sharded()\ninfo:\nExpect input_tensor to be sharded\nbacktrace:\n --- /opt/tt-metal/build/lib/_ttnncpp.so(+0xa1b4e9) [0x71e09c1474e9]\n --- ttnn::exp"
+    },
+    {
+      "op": "lm_pick",
+      "vocab": 201088,
+      "us": 10.57216771490251,
+      "method": "sync",
+      "path": "terminal_pick.split_argmax"
+    }
+  ],
+  "bottlenecks": [
+    {
+      "op": "rope_x24",
+      "best_us_tok": 5415.269988588989,
+      "share_of_accounted": 0.48638667591813817,
+      "meta": {
+        "pos": 128,
+        "us": 225.6362495245412
+      }
+    },
+    {
+      "op": "lm_head_x1",
+      "best_us_tok": 1230.3629167339143,
+      "share_of_accounted": 0.1105082720721524,
+      "meta": {
+        "vocab": 201088,
+        "readers": 1,
+        "us": 1230.3629167339143
+      }
+    },
+    {
+      "op": "expert_gate_up",
+      "best_us_tok": 986.8505003396422,
+      "share_of_accounted": 0.08863656576676378,
+      "meta": {
+        "readers": 1,
+        "us": 41.11877084748509
+      }
+    },
+    {
+      "op": "qkv",
+      "best_us_tok": 807.9274994088337,
+      "share_of_accounted": 0.0725661272011126,
+      "meta": {
+        "readers": 2,
+        "us": 33.6636458087014
+      }
+    },
+    {
+      "op": "o_proj",
+      "best_us_tok": 713.6534986784682,
+      "share_of_accounted": 0.06409866058589878,
+      "meta": {
+        "readers": 2,
+        "us": 29.735562444936175
+      }
+    },
+    {
+      "op": "sdpa_full_x12",
+      "best_us_tok": 650.3049953607842,
+      "share_of_accounted": 0.05840884862490626,
+      "meta": {
+        "pos": 2048,
+        "k_chunk": 256,
+        "us": 54.19208294673202
+      }
+    },
+    {
+      "op": "expert_down",
+      "best_us_tok": 560.7159982901067,
+      "share_of_accounted": 0.05036217790011002,
+      "meta": {
+        "readers": 1,
+        "us": 23.36316659542111
+      }
+    },
+    {
+      "op": "sdpa_sliding_x12",
+      "best_us_tok": 293.99199411273,
+      "share_of_accounted": 0.026405661964103527,
+      "meta": {
+        "pos": 128,
+        "k_chunk": 128,
+        "us": 24.4993328427275
+      }
+    },
+    {
+      "op": "boundary_x48",
+      "best_us_tok": 203.155999770388,
+      "share_of_accounted": 0.018246988909022387,
+      "meta": {
+        "us": 4.232416661883083
+      }
+    },
+    {
+      "op": "router_x24",
+      "best_us_tok": 139.62099910713732,
+      "share_of_accounted": 0.012540426199836537,
+      "meta": {
+        "readers": 1,
+        "us": 5.817541629464055
+      }
+    },
+    {
+      "op": "kv_fused_x12",
+      "best_us_tok": 121.24600470997393,
+      "share_of_accounted": 0.01089002788845346,
+      "meta": {
+        "pos": 2048,
+        "us": 10.10383372583116
+      }
+    },
+    {
+      "op": "lm_pick_x1",
+      "best_us_tok": 10.57216771490251,
+      "share_of_accounted": 0.0009495669695021689,
+      "meta": {
+        "vocab": 201088,
+        "us": 10.57216771490251
+      }
+    }
+  ],
+  "cache_notes": [
+    "Weight tensorbin cache under TT_CACHE_PATH / TT_METAL_CACHE \u2014 keep warm; cold load dominates first serve boot.",
+    "Device program/JIT cache is process-local \u2014 first decode compile is expensive; fused profile needs \u22655 warmup reqs.",
+    "ttnn begin_trace_capture used for streams/LM-head \u2014 same family as fused decode serve traces.",
+    "SDPA timed with host sync (op allocates); compare relative k_chunk/pos, not absolute vs stream traces.",
+    "Prefetch_all on o_proj did not help bandwidth in prior TP1 linear sweep; L1 column ring is the limiter.",
+    "Expert GATE_UP/DOWN readers env-tunable via patched config (GPT_OSS_20B_GATE_UP_READERS / DOWN_READERS).",
+    "LM_HEAD_STREAM_READERS still hardcoded to 1 in image config \u2014 sweep lm_head_stream for a \u22655% win before patching.",
+    "KV cache + page tables stay in DRAM across decode; prefix cache is a separate serve-level lever."
+  ],
+  "fix_candidates": [
+    {
+      "op": "expert_gate_up",
+      "from_readers": 3,
+      "to_readers": 1,
+      "from_us": 42.42649993102532,
+      "to_us": 41.11877084748509,
+      "delta_us": 1.3077290835402309,
+      "delta_pct": 3.0823402488215272
+    }
+  ],
+  "best": {
+    "qkv": {
+      "op": "qkv",
+      "readers": 2,
+      "us": 33.6636458087014,
+      "gbs": 470.5752933006838
+    },
+    "o_proj": {
+      "op": "o_proj",
+      "readers": 2,
+      "us": 29.735562444936175,
+      "gbs": 453.1204689654196
+    },
+    "expert_gate_up": {
+      "op": "expert_gate_up",
+      "readers": 1,
+      "us": 41.11877084748509,
+      "packet_bytes": 14144
+    },
+    "expert_down": {
+      "op": "expert_down",
+      "readers": 1,
+      "us": 23.36316659542111,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    "sdpa_sliding": {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.4993328427275,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    "sdpa_full": {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 22.91624938758711,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    "boundary_tp1": {
+      "op": "boundary_tp1",
+      "us": 4.232416661883083,
+      "sites_per_layer": 2,
+      "note": "attn site; moe site same cost @ TP1"
+    },
+    "router": {
+      "op": "router",
+      "readers": 1,
+      "experts": 32,
+      "top_k": 4,
+      "us": 5.817541629464055
+    },
+    "lm_head": {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.3629167339143,
+      "path": "DecodeTerminal.lm_head"
+    },
+    "lm_head_stream": {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1221.1330837696248,
+      "path": "LinearStream"
+    },
+    "rope_fused_qk": {
+      "op": "rope_fused_qk",
+      "pos": 128,
+      "us": 225.6362495245412,
+      "method": "sync"
+    },
+    "kv_fused_update": {
+      "op": "kv_fused_update",
+      "pos": 2048,
+      "us": 10.10383372583116,
+      "method": "sync",
+      "path": "full_attention_layers"
+    },
+    "lm_pick": {
+      "op": "lm_pick",
+      "vocab": 201088,
+      "us": 10.57216771490251,
+      "method": "sync",
+      "path": "terminal_pick.split_argmax"
+    }
+  },
+  "est_layer_stream_us": 127.88114569654378,
+  "est_tok_s_if_stream_only_24L": 325.82337638372275,
+  "budget": {
+    "stream_24L_us": 3069.1474967170507,
+    "sdpa_12s_12f_us": 944.2969894735143,
+    "lm_head_us": 1230.3629167339143,
+    "boundary_48_us": 203.155999770388,
+    "router_24_us": 139.62099910713732,
+    "rope_24_us": 5415.269988588989,
+    "kv_12f_12s_us": 121.24600470997393,
+    "lm_pick_us": 10.57216771490251,
+    "lm_exchange_est_us": 0.0,
+    "accounted_us": 11133.67256281587,
+    "live_fused_us_at_97tok": 10309.278350515464,
+    "accounted_share_of_live": 1.0799662385931392,
+    "unaccounted_us": -824.3942123004053,
+    "sdpa_sliding_ref": {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.4993328427275,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    "sdpa_full_ref": {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 54.19208294673202,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    "lm_ref": {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.3629167339143,
+      "path": "DecodeTerminal.lm_head"
+    },
+    "boundary_ref": {
+      "op": "boundary_tp1",
+      "us": 4.232416661883083,
+      "sites_per_layer": 2,
+      "note": "attn site; moe site same cost @ TP1"
+    },
+    "router_ref": {
+      "op": "router",
+      "readers": 1,
+      "experts": 32,
+      "top_k": 4,
+      "us": 5.817541629464055
+    },
+    "rope_ref": {
+      "op": "rope_fused_qk",
+      "pos": 128,
+      "us": 225.6362495245412,
+      "method": "sync"
+    },
+    "kv_fused_ref": {
+      "op": "kv_fused_update",
+      "pos": 2048,
+      "us": 10.10383372583116,
+      "method": "sync",
+      "path": "full_attention_layers"
+    },
+    "kv_split_ref": null,
+    "lm_pick_ref": {
+      "op": "lm_pick",
+      "vocab": 201088,
+      "us": 10.57216771490251,
+      "method": "sync",
+      "path": "terminal_pick.split_argmax"
+    }
+  }
+}

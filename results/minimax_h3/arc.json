@@ -1,0 +1,38 @@
+{
+  "character_bible": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel.",
+  "scenes": [
+    {
+      "id": "01_hook",
+      "seed": 2501,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel. HOOK: Buddy alone on the couch looking bored, then his ears suddenly perk. He starts singing Jingle Bells, mouth clearly mouthing 'Dashing through the snow', soft jingle bells begin, camera slow push-in, joyful spark in his eyes."
+    },
+    {
+      "id": "02_join",
+      "seed": 2502,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel. JOIN: Pip slides onto the couch beside Buddy. Both dogs sing Jingle Bells in harmony, mouths moving in sync to 'Jingle bells, jingle bells', tails wagging, warm fairy lights twinkle, clear holiday chorus vocals."
+    },
+    {
+      "id": "03_chaos",
+      "seed": 2503,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel. CHAOS ENERGY: Snowball bursts into frame with wrapping paper stuck to his fur. All three dogs belt the chorus 'oh what fun it is to ride', playful chaos, wrapping paper fluttering, energetic camera, loud merry singing and jingle bells."
+    },
+    {
+      "id": "04_climax",
+      "seed": 2504,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel. CLIMAX: The trio stands together center-frame singing full power Jingle Bells, 'jingle all the way', snow swirling outside the window, lights flaring, big emotional chorus, slight slow-motion feel, viral dog choir moment."
+    },
+    {
+      "id": "05_payoff",
+      "seed": 2505,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same cozy living room: Christmas tree on the left, warm fairy lights, snowy window on the right, soft cinematic lighting, vertical 9:16 phone reel. PAYOFF: Final 'hey!' of Jingle Bells, all three dogs look straight at camera, cute freeze smile, soft jingle fade, cozy living room glow, perfect reel ending."
+    }
+  ],
+  "clips": [
+    "/home/jake/videos/minimax_h3/jingle_bells_dogs/01_hook.mp4",
+    "/home/jake/videos/minimax_h3/jingle_bells_dogs/02_join.mp4",
+    "/home/jake/videos/minimax_h3/jingle_bells_dogs/03_chaos.mp4",
+    "/home/jake/videos/minimax_h3/jingle_bells_dogs/04_climax.mp4",
+    "/home/jake/videos/minimax_h3/jingle_bells_dogs/05_payoff.mp4"
+  ],
+  "final": "/home/jake/videos/minimax_h3/jingle_bells_dogs/reel_jingle_bells_dogs_15s.mp4"
+}

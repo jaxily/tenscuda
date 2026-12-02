@@ -1,0 +1,178 @@
+{
+ "checks": [
+  {
+   "op": "qkv",
+   "readers": 2,
+   "pcc_q": 0.9998847039911783,
+   "pcc_q_heads_32_63": 0.9998882481408324,
+   "pcc_k": 0.9998841780260042,
+   "pcc_v": 0.9998690605718877,
+   "ok": true
+  },
+  {
+   "op": "qkv",
+   "readers": 4,
+   "pcc_q": 0.9998847039911783,
+   "pcc_q_heads_32_63": 0.9998882481408324,
+   "pcc_k": 0.9998841780260042,
+   "pcc_v": 0.9998690605718877,
+   "ok": true
+  },
+  {
+   "op": "qkv",
+   "readers": 5,
+   "pcc_q": 0.9998847039911783,
+   "pcc_q_heads_32_63": 0.9998882481408324,
+   "pcc_k": 0.9998841780260042,
+   "pcc_v": 0.9998690605718877,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 1,
+   "prefetch_all": false,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 2,
+   "prefetch_all": false,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 2,
+   "prefetch_all": true,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 3,
+   "prefetch_all": false,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 3,
+   "prefetch_all": true,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 4,
+   "prefetch_all": false,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 4,
+   "prefetch_all": true,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 6,
+   "prefetch_all": false,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  },
+  {
+   "op": "o_proj",
+   "readers": 6,
+   "prefetch_all": true,
+   "pcc": 0.9998917844787829,
+   "ok": true
+  }
+ ],
+ "timing": [
+  {
+   "op": "qkv",
+   "readers": 2,
+   "us": 33.67722911207238,
+   "gbs": 470.3854924430623
+  },
+  {
+   "op": "qkv",
+   "readers": 4,
+   "us": 39.13043747161282,
+   "gbs": 404.83268329141623
+  },
+  {
+   "op": "qkv",
+   "readers": 5,
+   "us": 36.48345834032322,
+   "gbs": 434.2044510207926
+  },
+  {
+   "op": "o_proj",
+   "readers": 1,
+   "prefetch_all": false,
+   "us": 32.30729180359049,
+   "gbs": 417.05111285442325
+  },
+  {
+   "op": "o_proj",
+   "readers": 2,
+   "prefetch_all": false,
+   "us": 29.75862480525393,
+   "gbs": 452.76930934057077
+  },
+  {
+   "op": "o_proj",
+   "readers": 2,
+   "prefetch_all": true,
+   "us": 29.763228970599204,
+   "gbs": 452.6992690648491
+  },
+  {
+   "op": "o_proj",
+   "readers": 3,
+   "prefetch_all": false,
+   "us": 66.14381224305059,
+   "gbs": 203.70449696019188
+  },
+  {
+   "op": "o_proj",
+   "readers": 3,
+   "prefetch_all": true,
+   "us": 66.0644582239911,
+   "gbs": 203.94917875988932
+  },
+  {
+   "op": "o_proj",
+   "readers": 4,
+   "prefetch_all": false,
+   "us": 57.49712484733512,
+   "gbs": 234.33853494022983
+  },
+  {
+   "op": "o_proj",
+   "readers": 4,
+   "prefetch_all": true,
+   "us": 57.45245834987145,
+   "gbs": 234.52072177569661
+  },
+  {
+   "op": "o_proj",
+   "readers": 6,
+   "prefetch_all": false,
+   "us": 60.338437530541945,
+   "gbs": 223.30362786043096
+  },
+  {
+   "op": "o_proj",
+   "readers": 6,
+   "prefetch_all": true,
+   "us": 60.43256234988803,
+   "gbs": 222.9558283825601
+  }
+ ],
+ "pass": true
+}

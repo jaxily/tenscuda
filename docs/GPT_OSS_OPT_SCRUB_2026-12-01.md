@@ -1,9 +1,29 @@
 # gpt-oss-20b full optimization scrub — `tens` 2026-12-01
 
-Automated sweep: `python3 scripts/gpt_oss_full_optimize.py`  
-Matrix: [results/gpt_oss_opt_matrix_2026-12-01T2222Z.json](../results/gpt_oss_opt_matrix_2026-12-01T2222Z.json)
+**Index:** [GPT_OSS.md](GPT_OSS.md) · **Live recipe:** see [Recommended live settings](#recommended-live-settings)
 
-Scope: **serve path only** (profiles, vLLM CLI flags, docker env hybrids). No tt-metal `gpt_oss` source edits in this scrub.
+Automated sweep: `python3 scripts/gpt_oss_full_optimize.py` (on `tens`, ~1 hour, stops/starts serve per experiment).  
+Matrix: [results/gpt_oss_opt_matrix_2026-12-01T2222Z.json](../results/gpt_oss_opt_matrix_2026-12-01T2222Z.json)  
+Ladders: `results/gpt_oss_opt_<tag>_*.json` (per experiment).
+
+### Scope
+
+**Serve path only:** tt-model profiles (`p150`, `p150-throughput`), vLLM CLI passthrough (`tt serve … -- …`), docker env overrides (fused B1 hybrids).  
+**Out of scope:** Llama patches, `ttt_compat` pytest, `models/demos/gpt_oss/` source edits (Phase 2 — see [GPT_OSS_TUNE_PLAN](GPT_OSS_TUNE_PLAN_2026-12-01.md)).
+
+### Method
+
+- Model: `openai/gpt-oss-20b` @ bundle `jashansinghTT/gpt-oss-20b-blackhole-fast`
+- Bench: [`gpt_oss_throughput_ladder.py`](../scripts/gpt_oss_throughput_ladder.py), **unique prompts**, `max_tokens=128`, unless noted
+- Metric: completion tok/s from OpenAI `usage` (includes Harmony reasoning tokens in the completion count)
+- Card: single P150; gpt-oss stopped before any Llama metal work elsewhere in the lab
+
+### Chronology (same day)
+
+1. [GPT_OSS_20B_SPEED_2026-12-01](GPT_OSS_20B_SPEED_2026-12-01.md) — initial ladder
+2. [Profile sweep](../scripts/gpt_oss_profile_sweep.sh) — fused warmup, throughput confirmation
+3. **This scrub** — eight experiments, matrix JSON `2026-12-01T2222Z`
+4. Serve left on **winner** (`p150-throughput` + `16384` batched tokens)
 
 ## Honest unique-prompt (`max_tokens=128`)
 

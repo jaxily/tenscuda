@@ -1,0 +1,31 @@
+{
+  "id": "vid_0672a0426761480199b9",
+  "elapsed_s": 319.62,
+  "timings": {
+    "encode_s": 124.648,
+    "denoise_s": 146.367,
+    "vae_s": 23.437,
+    "audio_s": 1.959,
+    "mux_s": 0.834,
+    "total_s": 319.615
+  },
+  "result": {
+    "url": "/v1/videos/generations/vid_0672a0426761480199b9/download",
+    "width": 768,
+    "height": 768,
+    "num_frames": 124,
+    "fps": 24,
+    "duration_s": 5.167,
+    "sample_rate": 32000,
+    "audio_channels": 2,
+    "bytes": 1469478,
+    "frames_sha256": "5f1d7ec591e02bbdef8b97ee0bb6be5b12543baaf88f5bcb974c7f8a364e5c44",
+    "audio_sha256": "62b4d7651e749613e186b3a55b1244bde7a38555d0020a97a6524098fe35fd79"
+  },
+  "path": "/home/jake/videos/minimax_h3/solartopper/solartopper_hero_seed2604_f124_s8.mp4",
+  "seed": 2604,
+  "num_frames": 124,
+  "steps": 8,
+  "prompt": "Premium Solar Topper website hero video, locked 1:1 branded ad composition. Keep the exact same luxury white home with blue solar panels, palm trees, sunset sky, crystal pool, SOLAR TOPPER logo top-right, and bold headline WHAT'S DRIVING YOUR BILL? at the bottom \u2014 text and logo stay sharp, readable, and unmoved. Subtle cinematic life only: gentle pool ripples reflecting golden sunset light, soft palm frond sway, warm lens-flare shimmer from the sun on the left, interior house lights glow steadily, very slow push-in toward the home. Photoreal golden-hour luxury solar lifestyle, no new objects, no people, no morphing text, no warping logo. Audio: soft evening ambience \u2014 light breeze in palms, gentle pool water, distant birds, calm premium brand feel.",
+  "source_image": "/home/jake/videos/minimax_h3/solartopper/image-3ab5b142-2f87-4e4d-8cc0-cb63f90aafd4.jpg"
+}

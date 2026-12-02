@@ -1,0 +1,42 @@
+{
+  "preset": "spectacle",
+  "character_bible": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look.",
+  "scenes": [
+    {
+      "id": "01_threshold",
+      "seed": 3101,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. [Shot 1] Cinematic live-action anamorphic vertical phone reel. Night exterior: snowing hard outside a warm Christmas house. Door SLAMS open toward camera \u2014 warm interior light floods the lens. Buddy the golden fills the frame mid-sprint, red scarf whipping, snow crystals streaking past; whip-pan as he blasts past camera into the hall. overall_soundscape: door slam whoosh, wind, paw scramble on wood, distant jingle bells. non_diegetic_music: short brass hit + rising sleigh-bell stinger."
+    },
+    {
+      "id": "02_pursuit",
+      "seed": 3102,
+      "last_keyframe_prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. End pose freeze-frame energy: Buddy and Pip skidding to a halt beside the lit Christmas tree, wrapping paper at paws, fairy lights bokeh, looking forward, scarves/bow still, living-room depth sharp.",
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. [Shot 1] Low tracking dolly down the hallway \u2014 Buddy sprints ahead, Pip the border collie rockets after him, green bow bouncing, rugs sliding, framed photos rattling on walls. [Shot 2] Camera races into the living room and lands beside the Christmas tree. overall_soundscape: claw clicks, collar tags, wood creak, muffled carol from a stereo. non_diegetic_music: driving percussion under jingle bells, no vocals."
+    },
+    {
+      "id": "03_detonation",
+      "seed": 3103,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. [Shot 1] Buddy and Pip slam-brake into a mountain of wrapping paper under the tree; paper EXPLODES in slow-mo shards of red/gold/green, fairy lights strobe through debris, comic but cinematic \u2014 48fps feel then snap back. Camera orbits 90\u00b0 around them as paper rains. overall_soundscape: paper roar, skid squeak, soft cartoon boing under real physics. non_diegetic_music: big drum hit then quiet shimmer."
+    },
+    {
+      "id": "04_airborne",
+      "seed": 3104,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. [Shot 1] Hero slow-mo: Snowball the samoyed LEAPS over Buddy and Pip with a squeaky toy clamped in her jaws, tiny Santa hat staying on, fluffy coat backlit by tree lights into a rim-light halo; camera tilts up under the arc then soft-lands with her. overall_soundscape: air whoosh, toy squeak, soft thud landing, audience-cheer room tone. non_diegetic_music: swelling choir pad + single sleigh-bell cascade \u2014 no lyric singing."
+    },
+    {
+      "id": "05_tableau",
+      "seed": 3105,
+      "prompt": "Same three dogs throughout, consistent faces and costumes: Buddy a golden retriever with a red knit scarf, Pip a black-and-white border collie with a green bow on her collar, Snowball a fluffy white samoyed wearing a tiny Santa hat. Same Christmas house: front door, hallway leading to living room, Christmas tree on the left, warm fairy lights, wrapping-paper mess on the floor, snowy window, handheld phone-reel energy, vertical 9:16. Premium cinematic Christmas action reel \u2014 stylized live-action, rich practical light, anamorphic vertical phone energy, bold camera, crisp diegetic SFX. NO lip-sync karaoke, NO dogs singing lyrics, NO cartoon rubber faces, NO Pixar CGI look. [Shot 1] Payoff tableau: all three dogs pop up from wrapping paper side-by-side facing camera, tongues out, tails a blur, paper still falling like confetti, tree sparkling behind. Slow push-in to medium shot, handheld micro-shake, fairy-light bokeh. They hold the look \u2014 victorious, mischievous, viral ending freeze energy. overall_soundscape: happy pants, paper flutter, collar jingles, one soft bark. non_diegetic_music: final triumphant jingle-bell sting and cut."
+    }
+  ],
+  "frames": 73,
+  "steps": 8,
+  "clips": [
+    "/home/jake/videos/minimax_h3/spectacle_q8/01_threshold.mp4",
+    "/home/jake/videos/minimax_h3/spectacle_q8/02_pursuit.mp4",
+    "/home/jake/videos/minimax_h3/spectacle_q8/03_detonation.mp4",
+    "/home/jake/videos/minimax_h3/spectacle_q8/04_airborne.mp4",
+    "/home/jake/videos/minimax_h3/spectacle_q8/05_tableau.mp4"
+  ],
+  "final": "/home/jake/videos/minimax_h3/spectacle_q8/reel_spectacle_15s_q8.mp4"
+}

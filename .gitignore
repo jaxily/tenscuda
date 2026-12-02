@@ -15,5 +15,6 @@ results/prof_*
 dl8b.log
 *.pt
 results/*.log
+results/minimax_h3/**/*.mp4
 monitor/icons/tenscuda-monitor-icon.jpg
 monitor/icons/tenscuda-monitor-icon.png

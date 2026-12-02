@@ -1,0 +1,564 @@
+{
+  "host": "tens",
+  "mesh": [
+    1,
+    1
+  ],
+  "banks": 8,
+  "expert_dtype": "bfp8",
+  "reps": 48,
+  "timing": [
+    {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.850249853140365,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 25.101583257007103,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 32.52074990693169,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 512,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.56050060573034,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 512,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 28.714333893731236,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 512,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 37.25649973299975,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.545417545596138,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 28.684250234315794,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 37.547916387363024,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 4096,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.735749320825562,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 4096,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 28.82699967206766,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 4096,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 37.40591637324542,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 8192,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.834332483199734,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 8192,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 28.96308311998534,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_sliding",
+      "pos": 8192,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 37.50366765113237,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 25.066499802051112,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.023583440187696,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 31.46041611519953,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 512,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 35.63758339926911,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 512,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 33.16866665651711,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 512,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 36.32058360381052,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 53.29066698323004,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 54.24741660438789,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 47.880250349408016,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 4096,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 67.9470831528306,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 4096,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 64.34941678890027,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 4096,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 70.65483320426817,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 8192,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 96.94699959557813,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 8192,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 86.64883353048936,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "sdpa_full",
+      "pos": 8192,
+      "k_chunk": 512,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 87.43291618884541,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    {
+      "op": "lm_head",
+      "vocab": 32768,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 209.926750054971,
+      "path": "DecodeTerminal.lm_head"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 32768,
+      "vd": 32768,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 202.09712480815747,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 32768,
+      "vd": 32768,
+      "readers": 2,
+      "prefetch": 4,
+      "us": 201.62208299249565,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1229.6561665910606,
+      "path": "DecodeTerminal.lm_head"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1220.587041946904,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 2,
+      "prefetch": 4,
+      "us": 1229.347166978793,
+      "path": "LinearStream"
+    }
+  ],
+  "bottlenecks": [
+    {
+      "op": "sdpa_full_x12",
+      "best_us_tok": 650.9689992526546,
+      "share_of_accounted": 0.5616165150995539,
+      "meta": {
+        "pos": 2048,
+        "k_chunk": 256,
+        "us": 54.24741660438789
+      }
+    },
+    {
+      "op": "sdpa_sliding_x12",
+      "best_us_tok": 298.20299823768437,
+      "share_of_accounted": 0.25727143512941064,
+      "meta": {
+        "pos": 128,
+        "k_chunk": 128,
+        "us": 24.850249853140365
+      }
+    },
+    {
+      "op": "lm_head_x1",
+      "best_us_tok": 209.926750054971,
+      "share_of_accounted": 0.1811120497710354,
+      "meta": {
+        "vocab": 32768,
+        "readers": 1,
+        "us": 209.926750054971
+      }
+    }
+  ],
+  "cache_notes": [
+    "Weight tensorbin cache under TT_CACHE_PATH / TT_METAL_CACHE \u2014 keep warm; cold load dominates first serve boot.",
+    "Device program/JIT cache is process-local \u2014 first decode compile is expensive; fused profile needs \u22655 warmup reqs.",
+    "ttnn begin_trace_capture used for streams/LM-head \u2014 same family as fused decode serve traces.",
+    "SDPA timed with host sync (op allocates); compare relative k_chunk/pos, not absolute vs stream traces.",
+    "Prefetch_all on o_proj did not help bandwidth in prior TP1 linear sweep; L1 column ring is the limiter.",
+    "Expert GATE_UP/DOWN readers env-tunable via patched config (GPT_OSS_20B_GATE_UP_READERS / DOWN_READERS).",
+    "LM_HEAD_STREAM_READERS still hardcoded to 1 in image config \u2014 sweep lm_head_stream for a \u22655% win before patching.",
+    "KV cache + page tables stay in DRAM across decode; prefix cache is a separate serve-level lever."
+  ],
+  "fix_candidates": [
+    {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "from_k_chunk": 256,
+      "to_k_chunk": 512,
+      "from_us": 54.24741660438789,
+      "to_us": 47.880250349408016,
+      "delta_us": 6.367166254979871,
+      "delta_pct": 11.737270921883592
+    }
+  ],
+  "best": {
+    "sdpa_sliding": {
+      "op": "sdpa_sliding",
+      "pos": 2048,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.545417545596138,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    "sdpa_full": {
+      "op": "sdpa_full",
+      "pos": 128,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.023583440187696,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    "lm_head": {
+      "op": "lm_head",
+      "vocab": 32768,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 209.926750054971,
+      "path": "DecodeTerminal.lm_head"
+    },
+    "lm_head_stream": {
+      "op": "lm_head_stream",
+      "vocab": 32768,
+      "vd": 32768,
+      "readers": 2,
+      "prefetch": 4,
+      "us": 201.62208299249565,
+      "path": "LinearStream"
+    }
+  },
+  "est_layer_stream_us": null,
+  "est_tok_s_if_stream_only_24L": null,
+  "budget": {
+    "stream_24L_us": null,
+    "sdpa_12s_12f_us": 949.171997490339,
+    "lm_head_us": 209.926750054971,
+    "accounted_us": 1159.09874754531,
+    "live_fused_us_at_97tok": 10309.278350515464,
+    "accounted_share_of_live": 0.11243257851189507,
+    "unaccounted_us": 9150.179602970155,
+    "sdpa_sliding_ref": {
+      "op": "sdpa_sliding",
+      "pos": 128,
+      "k_chunk": 128,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 24.850249853140365,
+      "method": "sync",
+      "default_chunk": 128
+    },
+    "sdpa_full_ref": {
+      "op": "sdpa_full",
+      "pos": 2048,
+      "k_chunk": 256,
+      "grid": [
+        8,
+        8
+      ],
+      "us": 54.24741660438789,
+      "method": "sync",
+      "default_chunk": 256
+    },
+    "lm_ref": {
+      "op": "lm_head",
+      "vocab": 32768,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 209.926750054971,
+      "path": "DecodeTerminal.lm_head"
+    }
+  }
+}

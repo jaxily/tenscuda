@@ -1,0 +1,176 @@
+{
+  "host": "tens",
+  "mesh": [
+    1,
+    1
+  ],
+  "banks": 8,
+  "expert_dtype": "bfp8",
+  "reps": 48,
+  "timing": [
+    {
+      "op": "qkv",
+      "readers": 1,
+      "us": 34.16814585458875,
+      "gbs": 463.62714756067254
+    },
+    {
+      "op": "qkv",
+      "readers": 2,
+      "us": 33.68135427687472,
+      "gbs": 470.32788140815535
+    },
+    {
+      "op": "qkv",
+      "readers": 4,
+      "us": 39.18964587986314,
+      "gbs": 404.221054932771
+    },
+    {
+      "op": "o_proj",
+      "readers": 1,
+      "us": 32.21333342177483,
+      "gbs": 418.26754852052335
+    },
+    {
+      "op": "o_proj",
+      "readers": 2,
+      "us": 29.73272906577525,
+      "gbs": 453.1636490613777
+    },
+    {
+      "op": "o_proj",
+      "readers": 3,
+      "us": 66.14162490829283,
+      "gbs": 203.7112335640647
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 1,
+      "us": 41.13902074702006,
+      "packet_bytes": 14144
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 2,
+      "error": "3 pairs per bank do not split over 2 readers"
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 3,
+      "us": 42.481604092851434,
+      "packet_bytes": 14144
+    },
+    {
+      "op": "expert_gate_up",
+      "readers": 4,
+      "error": "3 pairs per bank do not split over 4 readers"
+    },
+    {
+      "op": "expert_down",
+      "readers": 1,
+      "us": 23.371750103251543,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 2,
+      "us": 23.41224990232149,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 3,
+      "us": 24.648583348607644,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    },
+    {
+      "op": "expert_down",
+      "readers": 4,
+      "us": 25.9204167984232,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    }
+  ],
+  "bottlenecks": [
+    {
+      "op": "expert_gate_up",
+      "best_us": 41.13902074702006,
+      "share_of_stream_layer": 0.32158739602688086,
+      "best_readers": 1
+    },
+    {
+      "op": "qkv",
+      "best_us": 33.68135427687472,
+      "share_of_stream_layer": 0.2632901517798908,
+      "best_readers": 2
+    },
+    {
+      "op": "o_proj",
+      "best_us": 29.73272906577525,
+      "share_of_stream_layer": 0.2324233961676889,
+      "best_readers": 2
+    },
+    {
+      "op": "expert_down",
+      "best_us": 23.371750103251543,
+      "share_of_stream_layer": 0.18269905602553946,
+      "best_readers": 1
+    }
+  ],
+  "cache_notes": [
+    "Weight tensorbin cache under TT_CACHE_PATH / TT_METAL_CACHE \u2014 keep warm; cold load dominates first serve boot.",
+    "Device program/JIT cache is process-local \u2014 first decode compile is expensive; fused profile needs \u22655 warmup reqs.",
+    "ttnn begin_trace_capture used here \u2014 same mechanism as fused decode serve traces; keep reps\u226532 for stable \u00b5s.",
+    "Prefetch_all on o_proj did not help bandwidth in prior TP1 linear sweep; L1 column ring is the limiter.",
+    "Expert reader counts are hardcoded (GATE_UP=3, DOWN=2) for TP1 \u2014 unlike QKV/o_proj they are NOT env-tunable yet."
+  ],
+  "fix_candidates": [
+    {
+      "op": "expert_gate_up",
+      "from_readers": 3,
+      "to_readers": 1,
+      "from_us": 42.481604092851434,
+      "to_us": 41.13902074702006,
+      "delta_us": 1.3425833458313718,
+      "delta_pct": 3.1603875948208233
+    }
+  ],
+  "best": {
+    "qkv": {
+      "op": "qkv",
+      "readers": 2,
+      "us": 33.68135427687472,
+      "gbs": 470.32788140815535
+    },
+    "o_proj": {
+      "op": "o_proj",
+      "readers": 2,
+      "us": 29.73272906577525,
+      "gbs": 453.1636490613777
+    },
+    "expert_gate_up": {
+      "op": "expert_gate_up",
+      "readers": 1,
+      "us": 41.13902074702006,
+      "packet_bytes": 14144
+    },
+    "expert_down": {
+      "op": "expert_down",
+      "readers": 1,
+      "us": 23.371750103251543,
+      "packet_bytes": 14144,
+      "full_packets": 1,
+      "tail_bytes": 13056
+    }
+  },
+  "est_layer_stream_us": 127.92485419292157,
+  "est_tok_s_if_stream_only_24L": 325.71205126276544
+}

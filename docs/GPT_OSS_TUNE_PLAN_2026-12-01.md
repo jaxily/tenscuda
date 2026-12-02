@@ -36,18 +36,21 @@ Already proven A/B: [GPT_OSS_THROUGHPUT_TUNE_tens_2026-12-01.md](GPT_OSS_THROUGH
 
 Tooling: `scripts/gpt_oss_throughput_ladder.py`, `scripts/gpt_oss_concurrency_ladder.py`.
 
-## Phase 2 — tt-metal source (Llama-analog **kernel** track)
+## Phase 2 — tt-metal / autoport MoE (Llama-analog **kernel** track)
 
-Llama used `ttt_compat` + `apply_tt_metal_p150_patches.py`. GPT-OSS equivalents:
+Live 1×P150 path is **`models/autoports/openai_gpt_oss_20b/`** (not QuietBox-only `demos/gpt_oss/fused_decode`).  
+Scout + Experiment A: [GPT_OSS_PHASE2_MOE_2026-12-01.md](GPT_OSS_PHASE2_MOE_2026-12-01.md).
 
 | Area | Where | Notes |
 |---|---|---|
-| Fused decode / MoE | `models/demos/gpt_oss/tt/fused_decode/` | Env flags in bundle reference this path. |
-| Experts layout | `GPT_OSS_20B_TP1_ND_EXPERTS`, throughput experts | TP1 ND vs balanced — profile A/B already shows large c delta. |
-| Prefill grouping | `BATCHED_PREFILL_GROUPS` in GPT-OSS `ModelArgs` | Length-dependent; not Llama prefill chunk table. |
-| Precision | Quasar / demo configs | No drop-in `aggressive_bfp4_decoder.json` until optimizations hook is wired. |
+| Fused batch-1 (TP1) | `autoports/.../fused_b1/` | Needs `FUSED_B1=1` + **`TP1_ND_EXPERTS=balanced`** on 1×1 |
+| QuietBox fused decode | `demos/gpt_oss/tt/fused_decode/` | Envelope **1×4 TP=4 only** — not our single card |
+| Experts layout | `GPT_OSS_20B_TP1_ND_EXPERTS` | Exp A: balanced on throughput **without** fused → **545** vs **571** (no win) |
+| Prefill / geometry | `PREFILL_WIDE_GRID`, `EXPERT_GEOMETRY`, fold SwiGLU | Already on in fast image |
+| Prefill grouping | `BATCHED_PREFILL_GROUPS` in demo `ModelArgs` | Length-dependent; not Llama prefill chunk table |
 
-**Work style:** small upstream or bundle PRs + rebench ladder; no tenscuda patch script until we own a repeatable metal change set.
+**Work style:** small upstream or bundle PRs + rebench ladder; no tenscuda patch script until we own a repeatable metal change set.  
+**Next:** Exp C (geometry baseline A/B) or offline kernel benches (Exp D); Qwen still gated.
 
 ## Phase 3 — methodology alignment (optional)
 

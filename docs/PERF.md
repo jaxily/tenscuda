@@ -400,6 +400,14 @@ Artifact: `results/vllm_offline_b32_speed_2026-11-23T1312.json`. Metal demo rema
 **Decision:** `TENSCUDA_COMPILE` **default 1**; E4 stays **opt-in** (no default `TENSCUDA_NATIVE_DEFAULT`).
 Artifacts: `results/m4_native_compile_ab_*.json`. See [SPEED.md](SPEED.md).
 
+### Native serve benchmarks (Dec 1, 2026, `tens`)
+
+**Llama-3.1-8B (tt-metal b32, Meta HF id):** factorial patch matrix — stock **1103** → Meta alias **1509** → aggressive **1748** aggregate tok/s. Doc: [LLAMA_P150_CHECK_MATRIX_2026-12-01.md](LLAMA_P150_CHECK_MATRIX_2026-12-01.md), JSON `results/llama_p150_check_matrix_2026-12-01T2153Z.json`, script `run_llama_p150_check_matrix.sh`.
+
+**gpt-oss-20b (vLLM-TT serve):** full profile scrub — best honest unique aggregate **571 @ c=32** (`p150-throughput` + `--max-num-batched-tokens 16384`); **~97 tok/s** single-user fused (`p150` + 5× warmup). Hub: [GPT_OSS.md](GPT_OSS.md), [GPT_OSS_OPT_SCRUB_2026-12-01.md](GPT_OSS_OPT_SCRUB_2026-12-01.md), script `gpt_oss_full_optimize.py`.
+
+Serve ceiling ~571 without `models/demos/gpt_oss/` changes; Llama patches do not apply to gpt-oss.
+
 ### Test results index (Nov 23)
 
 Regenerate [TEST_RESULTS.md](TEST_RESULTS.md) after new matrix or native runs:

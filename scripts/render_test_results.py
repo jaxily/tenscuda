@@ -119,6 +119,66 @@ def main() -> None:
         "**Takeaway:** TensCUDA optimizes for *breadth* (many architectures, 32/32 parity).",
         "**Native metal / vLLM** optimizes for *throughput* (~100× faster than TensCUDA on 8B).",
         "",
+    ]
+
+    llama_mx = _load("llama_p150_check_matrix_2026-12-01T2153Z.json")
+    if llama_mx:
+        full_agg = next(
+            (r for r in llama_mx.get("runs", []) if r.get("tag") == "full_aggressive"),
+            None,
+        )
+        none_agg = next((r for r in llama_mx.get("runs", []) if r.get("tag") == "none"), None)
+        if full_agg and none_agg:
+            lines.extend(
+                [
+                    "## Llama-8B P150 patch factorial (2026-12-01)",
+                    "",
+                    f"| Config | Aggregate tok/s |",
+                    f"|---|---:|",
+                    f"| Stock Meta id (root cause) | **{none_agg.get('aggregate_tok_s')}** |",
+                    f"| Full patch + aggressive | **{full_agg.get('aggregate_tok_s')}** |",
+                    "",
+                    "Detail: [LLAMA_P150_CHECK_MATRIX_2026-12-01.md](LLAMA_P150_CHECK_MATRIX_2026-12-01.md).",
+                    "",
+                ]
+            )
+
+    gpt_mx = _load("gpt_oss_opt_matrix_2026-12-01T2222Z.json")
+    if gpt_mx:
+        best = max(
+            (
+                e
+                for e in gpt_mx.get("experiments", [])
+                if e.get("ok") and e.get("best_aggregate") and not e.get("shared_prompt")
+            ),
+            key=lambda e: e["best_aggregate"]["aggregate_tok_s"],
+            default=None,
+        )
+        fused = next((e for e in gpt_mx.get("experiments", []) if e.get("tag") == "fused_c1"), None)
+        if best:
+            lines.extend(
+                [
+                    "## gpt-oss-20b serve (2026-12-01)",
+                    "",
+                    f"| Config | Metric | tok/s |",
+                    f"|---|---|---:|",
+                    f"| **{best['tag']}** | aggregate @ c=32 (unique prompts) | **{best['best_aggregate']['aggregate_tok_s']}** |",
+                ]
+            )
+            if fused and fused.get("best_per_user"):
+                lines.append(
+                    f"| `p150` fused | per-user @ c=1 | **{fused['best_per_user']['per_user_tok_s_mean']}** |"
+                )
+            lines.extend(
+                [
+                    "",
+                    "Hub: [GPT_OSS.md](GPT_OSS.md) · [GPT_OSS_OPT_SCRUB_2026-12-01.md](GPT_OSS_OPT_SCRUB_2026-12-01.md).",
+                    "",
+                ]
+            )
+
+    lines.extend(
+        [
         "```mermaid",
         "flowchart TB",
         "  subgraph compat [TensCUDA compat]",
@@ -138,7 +198,8 @@ def main() -> None:
         "",
         "| Test | Config | Key metric | Artifact |",
         "|---|---|---|---|",
-    ]
+        ]
+    )
 
     if metal:
         lines.append(
@@ -255,6 +316,14 @@ def main() -> None:
         lines.append(f"| `{p.name}` | vLLM offline (additional run) |")
     for p in sorted((REPO / "results").glob("vllm_serve_b32_speed_*.json")):
         lines.append(f"| `{p.name}` | vLLM serve bench |")
+    for name in (
+        "llama_p150_check_matrix_2026-12-01T2153Z.json",
+        "gpt_oss_opt_matrix_2026-12-01T2222Z.json",
+        "tt_metal_mw_aggressive_meta_workers4_2026-12-01T1942Z.json",
+        "tt_metal_mw_default_meta_workers4_2026-12-01T1942Z.json",
+    ):
+        if (REPO / "results" / name).is_file():
+            lines.append(f"| `{name}` | Dec 2026 lab benchmark |")
 
     OUT.write_text("\n".join(lines) + "\n")
     print(OUT)

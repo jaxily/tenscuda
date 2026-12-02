@@ -1,0 +1,119 @@
+{
+  "host": "tens",
+  "mesh": [
+    1,
+    1
+  ],
+  "banks": 8,
+  "expert_dtype": "bfp8",
+  "reps": 48,
+  "timing": [
+    {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.253916825556,
+      "path": "DecodeTerminal.lm_head"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 2,
+      "us": 1221.105916556553,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1221.1430833607058,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 8,
+      "us": 1221.1155420421467,
+      "path": "LinearStream"
+    },
+    {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 12,
+      "us": 1221.263291881769,
+      "path": "LinearStream"
+    }
+  ],
+  "bottlenecks": [
+    {
+      "op": "lm_head_x1",
+      "best_us_tok": 1230.253916825556,
+      "share_of_accounted": 1.0,
+      "meta": {
+        "vocab": 201088,
+        "readers": 1,
+        "us": 1230.253916825556
+      }
+    }
+  ],
+  "cache_notes": [
+    "Weight tensorbin cache under TT_CACHE_PATH / TT_METAL_CACHE \u2014 keep warm; cold load dominates first serve boot.",
+    "Device program/JIT cache is process-local \u2014 first decode compile is expensive; fused profile needs \u22655 warmup reqs.",
+    "ttnn begin_trace_capture used for streams/LM-head \u2014 same family as fused decode serve traces.",
+    "SDPA timed with host sync (op allocates); compare relative k_chunk/pos, not absolute vs stream traces.",
+    "Prefetch_all on o_proj did not help bandwidth in prior TP1 linear sweep; L1 column ring is the limiter.",
+    "Expert GATE_UP/DOWN readers env-tunable via patched config (GPT_OSS_20B_GATE_UP_READERS / DOWN_READERS).",
+    "LM_HEAD_STREAM_READERS still hardcoded to 1 in image config \u2014 sweep lm_head_stream for a \u22655% win before patching.",
+    "KV cache + page tables stay in DRAM across decode; prefix cache is a separate serve-level lever."
+  ],
+  "fix_candidates": [],
+  "best": {
+    "lm_head": {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.253916825556,
+      "path": "DecodeTerminal.lm_head"
+    },
+    "lm_head_stream": {
+      "op": "lm_head_stream",
+      "vocab": 201088,
+      "vd": 201088,
+      "readers": 1,
+      "prefetch": 2,
+      "us": 1221.105916556553,
+      "path": "LinearStream"
+    }
+  },
+  "est_layer_stream_us": null,
+  "est_tok_s_if_stream_only_24L": null,
+  "budget": {
+    "stream_24L_us": null,
+    "sdpa_12s_12f_us": null,
+    "lm_head_us": 1230.253916825556,
+    "accounted_us": 1230.253916825556,
+    "live_fused_us_at_97tok": 10309.278350515464,
+    "accounted_share_of_live": 0.11933462993207893,
+    "unaccounted_us": 9079.024433689909,
+    "sdpa_sliding_ref": null,
+    "sdpa_full_ref": null,
+    "lm_ref": {
+      "op": "lm_head",
+      "vocab": 201088,
+      "readers": 1,
+      "prefetch": 4,
+      "us": 1230.253916825556,
+      "path": "DecodeTerminal.lm_head"
+    }
+  }
+}
