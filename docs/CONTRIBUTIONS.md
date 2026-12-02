@@ -6,7 +6,8 @@ and to share with Tenstorrent.
 
 Every quantitative claim below is linked to a pull request, a commit, or a
 committed result file. Pull requests listed here were **open for review and not
-merged** as of 30 November 2026. Please do not treat them as accepted upstream.
+merged** as of 1 December 2026 unless noted otherwise. Please do not treat them
+as accepted upstream.
 
 Contributor: [Jake Johnson](https://jaxily.com), [github.com/jaxily](https://github.com/jaxily).
 
@@ -15,11 +16,12 @@ endorsed by Tenstorrent Inc.
 
 ## Status
 
-| Work | Where | Status (30 Nov 2026) |
+| Work | Where | Status (1 Dec 2026) |
 |---|---|---|
-| TensCUDA (`.cuda()` adapter, matrix, bench, idle helper) | [jaxily/tenscuda](https://github.com/jaxily/tenscuda) | Public, Apache-2.0 |
-| `uptens` (Ubuntu TensCUDA Monitor) | [monitor/](../monitor) and [packaging/](../packaging) | Public. On `main` the CLI is still `tenscuda-monitor`; the `uptens` name is on branch [`cursor/preserve-client-fixes-2026-11-24`](https://github.com/jaxily/tenscuda/tree/cursor/preserve-client-fixes-2026-11-24) |
-| Terminal monitor (`uptens --tty`) | [`monitor/term.py`](https://github.com/jaxily/tenscuda/blob/cursor/preserve-client-fixes-2026-11-24/monitor/term.py) | Public on that same branch; not yet merged to `main` |
+| TensCUDA (`.cuda()` adapter, matrix, bench, idle helper) | [jaxily/tenscuda](https://github.com/jaxily/tenscuda) | Public, Apache-2.0; P150 fleet benches on `main` |
+| `uptens` (Ubuntu TensCUDA Monitor) | [monitor/](../monitor) and [packaging/](../packaging) | Public on `main` (`uptens` CLI / desktop entry) |
+| Terminal monitor (`uptens --tty`) | [`monitor/term.py`](monitor/term.py) | Public on `main` |
+| P150 Llama: Meta→Llama, prefill table, DRAM readers (1B–11B) | [tenstorrent/tt-metal#67991](https://github.com/tenstorrent/tt-metal/pull/67991) | **Open** — review requested; not on `tenstorrent/main`. Repro: [MODEL_FLEET_TUNE_PLAN.md](MODEL_FLEET_TUNE_PLAN.md) |
 | Honor `power_policy` on chardev open | [tenstorrent/tt-kmd#339](https://github.com/tenstorrent/tt-kmd/pull/339) | Open, not merged |
 | `tt-smi --sysfs` (no device open, no DMA buffer) | [tenstorrent/tt-smi#294](https://github.com/tenstorrent/tt-smi/pull/294) | Open, not merged |
 | `tt-smi --query` / `--format` / `--watch` | [tenstorrent/tt-smi#295](https://github.com/tenstorrent/tt-smi/pull/295) | Open, not merged (depends on #294) |
@@ -145,8 +147,24 @@ Added in
 [fafef2d](https://github.com/jaxily/tenscuda/commit/fafef2d1176a25e77e322265961316306496847f)
 and polished in
 [61ea18b](https://github.com/jaxily/tenscuda/commit/61ea18bc84d54b8a4e9db465f0fbbb546e24b4c1).
-These commits are on the same public branch and are **not yet merged to
-`main`**.
+On **`main`** since the UpTens merge (November–December 2026).
+
+## tt-metal pull request #67991
+
+**[fix(ttt_compat): Meta-Llama→Llama and P150 prefill/DRAM readers (Llama 1B–11B)](https://github.com/tenstorrent/tt-metal/pull/67991)**
+(fork branch `jaxily:fix/p150-meta-llama-base-name`, three commits)
+
+Targets `models/ttt_compat` so HF checkpoints named `Meta-Llama-*` share
+`Llama-*` device tables on a single Blackhole P150. Without this, common
+unsloth Meta-Llama weights skip P150 DRAM-sharded decode readers and fall back
+to a 4K prefill chunk. The third commit extends the same paths to Llama-3.2
+1B, 3B, and 11B.
+
+Measured batch-32 aggregates and matrices:
+[MODEL_FLEET_TUNE_PLAN.md](MODEL_FLEET_TUNE_PLAN.md),
+[LLAMA_P150_CHECK_MATRIX_2026-12-01.md](LLAMA_P150_CHECK_MATRIX_2026-12-01.md).
+Lab-only until merged into `tenstorrent/tt-metal`; applicators live under
+[`scripts/`](../scripts/) (`apply_tt_metal_p150_patches*.py`).
 
 ## Driver: tt-kmd pull request #339
 
