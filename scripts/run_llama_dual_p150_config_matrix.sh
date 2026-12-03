@@ -27,11 +27,17 @@ MODELS=(
 )
 
 # name|mesh_device|visible_devices|mesh_graph_file (empty = default)
+# No inter-card fabric cable → skip TP2 (SKIP_FABRIC_TP2=0 to force fabric legs).
+SKIP_FABRIC_TP2="${SKIP_FABRIC_TP2:-1}"
 CONFIGS=(
   "pcie5_dev0|N150|0|"
   "pcie1_dev1|N150|1|"
-  "fabric_tp2|P150x2|0,1|p150_x2_mesh_graph_descriptor.textproto"
 )
+if [[ "$SKIP_FABRIC_TP2" == "0" ]]; then
+  CONFIGS+=("fabric_tp2|P150x2|0,1|p150_x2_mesh_graph_descriptor.textproto")
+else
+  echo "SKIP fabric_tp2 (no inter-P150 link — set SKIP_FABRIC_TP2=0 to try anyway)"
+fi
 
 echo "=== dual-P150 config matrix $TS ==="
 card_hygiene || true
@@ -73,7 +79,7 @@ doc = {
     "ts": ts,
     "host": __import__("os").uname().nodename,
     "patch": "apply_tt_metal_p150_patches (optimized Llama P150 path)",
-    "configs": ["pcie5_dev0", "pcie1_dev1", "fabric_tp2"],
+    "configs": ["pcie5_dev0", "pcie1_dev1"] + ([] if __import__("os").environ.get("SKIP_FABRIC_TP2", "1") != "0" else ["fabric_tp2"]),
     "runs": [],
 }
 Path(out).write_text(json.dumps(doc, indent=2) + "\n")
