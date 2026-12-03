@@ -53,11 +53,16 @@ echo "Target tt-metal commit: $COMMIT"
 git -C "$SRC_REPO" fetch --depth 1 origin "$COMMIT" 2>/dev/null \
   || git -C "$SRC_REPO" fetch origin "$COMMIT" 2>/dev/null \
   || true
-if git -C "$SRC_REPO" worktree list --porcelain | grep -q "worktree $WORKDIR"; then
-  git -C "$SRC_REPO" worktree remove -f "$WORKDIR" 2>/dev/null || rm -rf "$WORKDIR"
+if [[ -d "$WORKDIR/.git" ]] && [[ "$(git -C "$WORKDIR" rev-parse HEAD 2>/dev/null)" == "$COMMIT" ]]; then
+  echo "=== Reuse worktree $WORKDIR @ $COMMIT ==="
+  git -C "$WORKDIR" checkout -f "$COMMIT"
+else
+  if git -C "$SRC_REPO" worktree list --porcelain | grep -q "worktree $WORKDIR"; then
+    git -C "$SRC_REPO" worktree remove -f "$WORKDIR" 2>/dev/null || rm -rf "$WORKDIR"
+  fi
+  git -C "$SRC_REPO" worktree add -f "$WORKDIR" "$COMMIT"
+  git -C "$WORKDIR" submodule update --init --recursive
 fi
-git -C "$SRC_REPO" worktree add -f "$WORKDIR" "$COMMIT"
-git -C "$WORKDIR" submodule update --init --recursive
 
 DISPATCH_DIR="$WORKDIR/tt_metal/impl/dispatch"
 CQ_FILE=""
@@ -70,34 +75,25 @@ for candidate in cq_backing.cpp system_memory_manager.cpp; do
 done
 [[ -n "$CQ_FILE" ]] || { echo "no CQ wait source under $DISPATCH_DIR" >&2; exit 1; }
 
-if ! grep -q 'TT_METAL_CQ_WAIT_SLEEP_US' "$CQ_FILE"; then
+if ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/true)' "$CQ_FILE" 2>/dev/null; then
   echo "=== Apply CQ sleep patch → $CQ_FILE ==="
   python3 "$SCRIPT_DIR/_apply_cq_wait_sleep_patch.py" "$CQ_FILE"
 fi
 
-# Reuse host build tree when same commit and already configured.
-if [[ "$(git -C "$SRC_REPO" rev-parse HEAD 2>/dev/null || echo)" == "$COMMIT" ]] \
-   && [[ -d "$SRC_REPO/build_Release" ]] \
-   && [[ "${FORCE_WORKTREE_BUILD:-0}" != "1" ]]; then
-  BUILD_DIR="$SRC_REPO/build_Release"
-  echo "=== Reusing $SRC_REPO/build_Release (same commit) ==="
-else
-  BUILD_DIR="$WORKDIR/build_Release"
-  if [[ ! -f "$BUILD_DIR/build.ninja" ]] && [[ ! -f "$BUILD_DIR/Makefile" ]]; then
-    echo "=== cmake configure (slow first time) ==="
-    (cd "$WORKDIR" && cmake -B build_Release -G Ninja -DCMAKE_BUILD_TYPE=Release)
-  fi
+BUILD_DIR="$WORKDIR/build_Release"
+if [[ ! -f "$BUILD_DIR/build.ninja" ]] && [[ ! -f "$BUILD_DIR/Makefile" ]]; then
+  echo "=== cmake configure (slow first time) ==="
+  (cd "$WORKDIR" && cmake -B build_Release -G Ninja -DCMAKE_BUILD_TYPE=Release)
 fi
 
 echo "=== Build libtt_metal ==="
 rm -f "$BUILD_DIR/tt_metal/libtt_metal.so" \
-  "$BUILD_DIR/tt_metal/CMakeFiles/tt_metal.dir/impl/dispatch/cq_backing.cpp.o" \
-  "$BUILD_DIR/tt_metal/CMakeFiles/tt_metal.dir/impl/dispatch/system_memory_manager.cpp.o" 2>/dev/null || true
+  "$BUILD_DIR/tt_metal/impl/CMakeFiles/impl.dir/Unity/unity_12_cxx.cxx.o" 2>/dev/null || true
 cmake --build "$BUILD_DIR" -j"$(nproc)" --target tt_metal
 BUILT="$BUILD_DIR/tt_metal/libtt_metal.so"
 [[ -f "$BUILT" ]] || { echo "missing $BUILT" >&2; exit 1; }
 
-if ! strings "$BUILT" | grep -q 'cq_wait_spin_budget'; then
+if ! strings "$BUILT" | grep -q 'TT_METAL_CQ_WAIT_SLEEP_US'; then
   echo "built lib missing CQ wait backoff — abort" >&2
   exit 1
 fi

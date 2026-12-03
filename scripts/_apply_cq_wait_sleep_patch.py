@@ -73,12 +73,13 @@ def patch_loops(text: str, path: Path) -> str:
                 if n != 1 and "cq_wait_backoff(/*yield_when_unset=*/false)" not in text:
                     raise SystemExit("cq_backing untimed wait loop patch failed")
     elif "system_memory_manager.cpp" in path.name:
-        if "cq_wait_backoff" not in text:
+        if "cq_wait_backoff(/*yield_when_unset=*/true)" not in text:
             text = text.replace(
                 "            // Sleep briefly to avoid busy-waiting\n            std::this_thread::yield();",
                 "            cq_wait_backoff(/*yield_when_unset=*/true);",
                 1,
             )
+        if "cq_wait_backoff(/*yield_when_unset=*/false)" not in text:
             text, n = re.subn(
                 r"(    \} else \{\n        do \{.*?func_body\(\);\n)"
                 r"(        \} while \(wait_condition\(\)\);\n    \})",
