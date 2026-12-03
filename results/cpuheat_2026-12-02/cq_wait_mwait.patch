@@ -1,0 +1,234 @@
+--- /tmp/cq_backing.cpp.orig	2026-12-01 10:09:37.047226684 -0800
++++ /home/jake/tt-metal/tt_metal/impl/dispatch/cq_backing.cpp	2026-12-02 21:52:50.614522192 -0800
+@@ -4,7 +4,9 @@
+ 
+ #include "cq_backing.hpp"
+ 
++#include <atomic>
+ #include <chrono>
++#include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
+ #include <string>
+@@ -37,6 +39,119 @@
+ 
+ namespace {
+ 
++// Host CQ wait policy (env-controlled).
++//   TT_METAL_CQ_WAIT_MODE=mwait|sleep|spin
++//     mwait (default when CPU has mwaitx): MONITORX/MWAITX on a host memory
++//       location the device DMA-writes — true memory-trigger wake, no KMD IRQ.
++//     sleep: nanosleep each iteration (TT_METAL_CQ_WAIT_SLEEP_US, default 50).
++//     spin:  yield only (historical-ish busy wait).
++//   TT_METAL_CQ_WAIT_SLEEP_US: sleep duration / MWAITX timeout (default 50).
++enum class CqWaitMode { Mwait, Sleep, Spin };
++
++inline long cq_wait_env_long(const char* name, long default_value) {
++    const char* value = std::getenv(name);
++    if (value == nullptr || value[0] == '\0') {
++        return default_value;
++    }
++    char* end = nullptr;
++    const long parsed = std::strtol(value, &end, 10);
++    if (end == value || parsed < 0) {
++        return default_value;
++    }
++    return parsed;
++}
++
++inline bool cpu_has_mwaitx() {
++    static const bool has = []() {
++#if defined(__x86_64__)
++        uint32_t a = 0, b = 0, c = 0, d = 0;
++        asm volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "a"(0x80000001), "c"(0));
++        return ((c >> 29) & 1u) != 0;  // MWAITX
++#else
++        return false;
++#endif
++    }();
++    return has;
++}
++
++inline CqWaitMode cq_wait_mode() {
++    static const CqWaitMode mode = []() {
++        const char* value = std::getenv("TT_METAL_CQ_WAIT_MODE");
++        if (value != nullptr) {
++            const std::string mode_str(value);
++            if (mode_str == "sleep") {
++                return CqWaitMode::Sleep;
++            }
++            if (mode_str == "spin" || mode_str == "yield") {
++                return CqWaitMode::Spin;
++            }
++            if (mode_str == "mwait") {
++                return CqWaitMode::Mwait;
++            }
++        }
++        return cpu_has_mwaitx() ? CqWaitMode::Mwait : CqWaitMode::Sleep;
++    }();
++    return mode;
++}
++
++inline long cq_wait_sleep_us() {
++    static const long us = cq_wait_env_long("TT_METAL_CQ_WAIT_SLEEP_US", 50);
++    return us;
++}
++
++#if defined(__x86_64__)
++inline void cq_monitorx(const volatile void* addr) {
++    const auto a = reinterpret_cast<uintptr_t>(addr);
++    asm volatile("monitorx" ::"a"(a), "c"(0), "d"(0) : "memory");
++}
++
++// Timed MWAITX: ecx bit1 enables timer; ebx = timeout in TSC clocks.
++inline void cq_mwaitx_timeout_tsc(uint32_t timeout_tsc) {
++    asm volatile("mwaitx" ::"a"(0), "c"(2), "b"(timeout_tsc) : "memory");
++}
++#endif
++
++inline uint32_t cq_mwait_timeout_tsc() {
++    // ~sleep_us at a conservative 3.5 GHz TSC; timed mwait is a safety net so
++    // progress/timeout checks still run if a PCIe write does not wake us.
++    static const uint32_t tsc = []() -> uint32_t {
++        const long us = cq_wait_sleep_us();
++        const long cycles = us * 3500L;
++        if (cycles < 1000) {
++            return 1000;
++        }
++        if (cycles > 0x7fffffffL) {
++            return 0x7fffffffU;
++        }
++        return static_cast<uint32_t>(cycles);
++    }();
++    return tsc;
++}
++
++// Optional monitor_addr: when non-null and mode=mwait, wait for a store to that
++// cache line (device DMA into host hugepage). Otherwise sleep/yield.
++inline void cq_wait_backoff(const volatile uint32_t* monitor_addr = nullptr) {
++    const CqWaitMode mode = cq_wait_mode();
++#if defined(__x86_64__)
++    if (mode == CqWaitMode::Mwait && monitor_addr != nullptr && cpu_has_mwaitx()) {
++        cq_monitorx(monitor_addr);
++        cq_mwaitx_timeout_tsc(cq_mwait_timeout_tsc());
++        return;
++    }
++#endif
++    if (mode == CqWaitMode::Spin) {
++        std::this_thread::yield();
++        return;
++    }
++    // Sleep mode, or mwait without a monitorable address (e.g. fetch-q via read_core).
++    const long us = cq_wait_sleep_us();
++    if (us > 0) {
++        std::this_thread::sleep_for(std::chrono::microseconds(us));
++    } else {
++        std::this_thread::yield();
++    }
++}
++
+ // The timeout counts from the last change in get_progress(); a non-positive timeout_duration waits forever.
+ template <typename StillWaiting, typename OnTimeout, typename GetProgress>
+ void loop_and_wait_with_timeout(
+@@ -47,7 +162,8 @@
+     const GetProgress& get_progress,
+     std::chrono::milliseconds progress_update_interval,
+     ChipId device_id,
+-    std::atomic<bool>* exit_condition = nullptr) {
++    std::atomic<bool>* exit_condition = nullptr,
++    const volatile uint32_t* monitor_addr = nullptr) {
+     tt::tt_metal::internal::L1EccHaltWatch ecc_watch(ctx, device_id);
+     if (timeout_duration.count() > 0.0f) {
+         auto last_progress_time = std::chrono::high_resolution_clock::now();
+@@ -84,7 +200,7 @@
+             }
+             ecc_watch.poll();
+ 
+-            std::this_thread::yield();
++            cq_wait_backoff(monitor_addr);
+         }
+     } else {
+         while (exit_condition == nullptr || !exit_condition->load(std::memory_order_acquire)) {
+@@ -92,6 +208,9 @@
+             if (!still_waiting()) {
+                 break;
+             }
++            // Without an operation timeout the historical path was a pure
++            // busy-wait (no yield). Always backoff so host CPUs can sleep.
++            cq_wait_backoff(monitor_addr);
+         }
+     }
+ }
+@@ -286,10 +405,18 @@
+         const uint32_t completion_q_wr_ptr_addr =
+             ctx_.dispatch_mem_map().get_host_command_queue_addr(CommandQueueHostAddrType::COMPLETION_Q_WR);
+         uint32_t write_ptr_and_toggle = 0;
++        const volatile uint32_t* monitor_addr =
++            host_cq_word_monitor_ptr(cq_id, completion_q_wr_ptr_addr, /*device_written=*/true);
+         wait_with_timeout(
+             cq_id,
+             [&]() {
+-                write_ptr_and_toggle = read_host_cq_word(cq_id, completion_q_wr_ptr_addr, /*device_written=*/true);
++                // Prefer the mapped hugepage word when available so MWAITX arms on the
++                // same location the device DMA-writes.
++                if (monitor_addr != nullptr) {
++                    write_ptr_and_toggle = *monitor_addr;
++                } else {
++                    write_ptr_and_toggle = read_host_cq_word(cq_id, completion_q_wr_ptr_addr, /*device_written=*/true);
++                }
+                 return cq_interface.completion_fifo_rd_ptr == (write_ptr_and_toggle & 0x7fffffff) and
+                        cq_interface.completion_fifo_rd_toggle == (write_ptr_and_toggle >> 31);
+             },
+@@ -298,7 +425,8 @@
+                 ctx_.on_dispatch_timeout_detected();
+                 TT_THROW("TIMEOUT: device timeout, potential hang detected, the device is unrecoverable");
+             },
+-            &exit_condition);
++            &exit_condition,
++            monitor_addr);
+         return write_ptr_and_toggle;
+     }
+ 
+@@ -383,7 +511,8 @@
+         uint8_t cq_id,
+         const StillWaiting& still_waiting,
+         const OnTimeout& on_timeout,
+-        std::atomic<bool>* exit_condition = nullptr) const {
++        std::atomic<bool>* exit_condition = nullptr,
++        const volatile uint32_t* monitor_addr = nullptr) const {
+         loop_and_wait_with_timeout(
+             ctx_,
+             [&]() {
+@@ -397,7 +526,15 @@
+             [&]() -> uint32_t { return get_cq_dispatch_progress(ctx_, device_id_, cq_id); },
+             std::chrono::milliseconds(env_.get_rtoptions().get_dispatch_progress_update_ms()),
+             device_id_,
+-            exit_condition);
++            exit_condition,
++            monitor_addr);
++    }
++
++    // Direct host pointer for a CQ sysmem word the device DMA-writes (hugepage path).
++    // nullptr when not directly monitorable (DRAM-backed / mock).
++    virtual const volatile uint32_t* host_cq_word_monitor_ptr(
++        uint8_t /*cq_id*/, uint32_t /*host_cq_addr*/, bool /*device_written*/) const {
++        return nullptr;
+     }
+ 
+     // One CQ's view of its dispatch cores: the prefetcher's fetch queue and the completion queue writer's read pointer.
+@@ -475,6 +612,15 @@
+         return value;
+     }
+ 
++    const volatile uint32_t* host_cq_word_monitor_ptr(
++        uint8_t cq_id, uint32_t host_cq_addr, bool device_written) const override {
++        uint32_t offset = host_cq_addr + get_relative_cq_offset(cq_id, cq_size());
++        if (device_written) {
++            offset += (channel_ >> 2) * DispatchSettings::MAX_DEV_CHANNEL_SIZE;
++        }
++        return reinterpret_cast<const volatile uint32_t*>(hugepage_base_ + offset);
++    }
++
+ protected:
+     void write_host_cq_word(uint8_t cq_id, uint32_t host_cq_addr, uint32_t value) const override {
+         std::memcpy(hugepage_base_ + host_cq_addr + get_relative_cq_offset(cq_id, cq_size()), &value, sizeof(value));

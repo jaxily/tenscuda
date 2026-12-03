@@ -1,0 +1,3 @@
+# KMD CQ IRQ wait (jaxily/tt-kmd) — ioctl CQ_EVENTFD, GET_MSI_MESSAGE, signal on IRQ
+# Build: cd ~/tt-kmd && make && sudo rmmod tenstorrent; sudo insmod tenstorrent.ko
+# See cq_wait.c, ioctl.h cmd 20/21, blackhole_interrupt -> tenstorrent_cq_signal_waiters
