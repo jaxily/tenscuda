@@ -1,65 +1,103 @@
 #!/usr/bin/env bash
-# On tens: build patched libtt_metal inside gpt-oss base image (glibc 2.35-compatible).
+# Build a glibc 2.35-compatible patched libtt_metal inside the gpt-oss image, then
+# layer it as a new tag. Does not swap the live container unless SWAP_LIVE=1.
+#
+# Earlier host-built libs failed in this image: they needed GLIBC_2.38 / GLIBCXX_3.4.32,
+# while the image is Ubuntu 22.04 (glibc 2.35). Building with gcc-12 inside the image
+# avoids that. cmake also needs libssl-dev and a mount of the worktree's git metadata
+# (the worktree .git file points at $HOME/tt-metal/.git) so PROJECT_VERSION is not empty.
 set -euo pipefail
 
 BASE_IMAGE="${BASE_IMAGE:-tt-model/gpt-oss-20b-fast:1773301189d9-dp}"
-OUT_IMAGE="${OUT_IMAGE:-tt-model/gpt-oss-20b-fast:1773301189d9-dp-cqsleep50}"
-CONTAINER="${CONTAINER:-tt-model-gpt-oss-20b-blackhole-fast-p150-throughput-nopc}"
+OUT_IMAGE="${OUT_IMAGE:-tt-model/gpt-oss-20b-fast:1773301189d9-dp-cqsleep}"
+BUILDER_IMAGE="${BUILDER_IMAGE:-local/gpt-oss-ttmetal-builder:glibc235}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKDIR="${WORKDIR:-$HOME/tt-metal-image-cqsleep50}"
-BUILD_DIR="$WORKDIR/build_docker235"
-LIB_OUT="$WORKDIR/libtt_metal_glibc235.so"
+SRC_GIT="${SRC_GIT:-$HOME/tt-metal/.git}"
+BUILD_DIR="${BUILD_DIR:-$HOME/cq-irq-lab/build-glibc235}"
+SWAP_LIVE="${SWAP_LIVE:-0}"
+JOBS="${JOBS:-8}"
+
 COMMIT=$(docker image inspect "$BASE_IMAGE" --format '{{index .Config.Labels "org.tenstorrent.tt-model.tt-metal"}}')
+[[ -n "$COMMIT" && "$COMMIT" != "<no value>" ]] || { echo "missing tt-metal label on $BASE_IMAGE" >&2; exit 1; }
+[[ -d "$WORKDIR/tt_metal" ]] || { echo "missing $WORKDIR — create the image-rev worktree first" >&2; exit 1; }
 
-[[ -n "$COMMIT" ]] || { echo "missing tt-metal label on $BASE_IMAGE" >&2; exit 1; }
-
-if [[ ! -d "$WORKDIR/tt_metal" ]]; then
-  echo "missing $WORKDIR — run build_gpt_oss_docker_cq_sleep50_tens.sh once or create worktree" >&2
-  exit 1
-fi
-
-CQ="$WORKDIR/tt_metal/impl/dispatch/system_memory_manager.cpp"
-if ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/true);' "$CQ" 2>/dev/null; then
+CQ=""
+for candidate in \
+  "$WORKDIR/tt_metal/impl/dispatch/system_memory_manager.cpp" \
+  "$WORKDIR/tt_metal/impl/dispatch/cq_backing.cpp"; do
+  if [[ -f "$candidate" ]] && grep -q 'loop_and_wait_with_timeout' "$candidate"; then
+    CQ="$candidate"
+    break
+  fi
+done
+[[ -n "$CQ" ]] || { echo "no CQ wait source under $WORKDIR" >&2; exit 1; }
+if ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/false);' "$CQ"; then
   python3 "$SCRIPT_DIR/_apply_cq_wait_sleep_patch.py" "$CQ"
 fi
 
-echo "=== Build libtt_metal in $BASE_IMAGE (glibc 2.35) ==="
-docker run --rm \
-  -v "$WORKDIR:/ws:ro" \
-  -v "$BUILD_DIR:/ws/build_docker235" \
-  -v "$SCRIPT_DIR:/scripts:ro" \
-  --user root \
+BUILDER_DIR="$SCRIPT_DIR/gpt-oss-ttmetal-builder"
+mkdir -p "$BUILDER_DIR"
+cat >"$BUILDER_DIR/Dockerfile" <<EOF
+FROM ${BASE_IMAGE}
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq \
+ && apt-get install -y -qq ninja-build gcc-12 g++-12 pkg-config libhwloc-dev git ccache libssl-dev zlib1g-dev \
+ && rm -rf /var/lib/apt/lists/*
+EOF
+docker build -t "$BUILDER_IMAGE" "$BUILDER_DIR"
+
+mkdir -p "$BUILD_DIR"
+HOST_UID=$(id -u)
+HOST_GID=$(id -g)
+GIT_MOUNTS=()
+if [[ -e "$SRC_GIT" ]]; then
+  GIT_MOUNTS+=(-v "$SRC_GIT:$SRC_GIT:ro")
+fi
+
+echo "=== cmake + build libtt_metal in $BUILDER_IMAGE (gcc-12, glibc 2.35) ==="
+docker run --rm --user root \
+  -v "$WORKDIR:/ws" \
+  -v "$BUILD_DIR:/build_out" \
+  "${GIT_MOUNTS[@]}" \
+  -v /usr/local:/host/local:ro \
+  -e CC=gcc-12 -e CXX=g++-12 \
   --entrypoint bash \
-  "$BASE_IMAGE" -c '
+  "$BUILDER_IMAGE" -c '
     set -euo pipefail
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update -qq
-    apt-get install -y -qq cmake ninja-build g++ pkg-config libhwloc-dev
-    if [[ ! -f /ws/build_docker235/build.ninja ]]; then
-      echo "=== cmake configure (first time in container) ==="
-      cmake -S /ws -B /ws/build_docker235 -G Ninja -DCMAKE_BUILD_TYPE=Release
-    fi
-    rm -f /ws/build_docker235/tt_metal/impl/CMakeFiles/impl.dir/Unity/unity_12_cxx.cxx.o \
-          /ws/build_docker235/tt_metal/libtt_metal.so 2>/dev/null || true
-    cmake --build /ws/build_docker235 -j"$(nproc)" --target tt_metal
+    export PATH="/host/local/bin:/usr/bin:$PATH"
+    git config --global --add safe.directory "*"
+    cmake --version | head -1
+    cmake -S /ws -B /build_out -G Ninja -DCMAKE_BUILD_TYPE=Release
+    rm -f /build_out/tt_metal/impl/CMakeFiles/impl.dir/Unity/unity_12_cxx.cxx.o \
+          /build_out/tt_metal/libtt_metal.so 2>/dev/null || true
+    cmake --build /build_out -j'"$JOBS"' --target tt_metal
+    chown -R '"$HOST_UID:$HOST_GID"' /build_out || true
   '
 
-cp -f "$BUILD_DIR/tt_metal/libtt_metal.so" "$LIB_OUT"
-strings "$LIB_OUT" | grep -q TT_METAL_CQ_WAIT_SLEEP_US
+LIB="$BUILD_DIR/tt_metal/libtt_metal.so"
+[[ -f "$LIB" ]] || { echo "missing $LIB" >&2; exit 1; }
+strings "$LIB" | grep -q TT_METAL_CQ_WAIT_SLEEP_US || { echo "built lib missing CQ wait backoff" >&2; exit 1; }
+if objdump -T "$LIB" | grep -qo "GLIBC_2\.3[8-9]\|GLIBC_2\.[4-9]"; then
+  echo "lib requires a newer glibc than Ubuntu 22.04 — abort" >&2
+  exit 1
+fi
+cp -f "$LIB" "$WORKDIR/libtt_metal_glibc235.so"
 
 ART=$(mktemp -d)
-cp "$LIB_OUT" "$ART/libtt_metal.so"
+trap 'rm -rf "$ART"' EXIT
+cp -f "$LIB" "$ART/libtt_metal.so"
 cat >"$ART/Dockerfile" <<EOF
 FROM ${BASE_IMAGE}
 USER root
 COPY libtt_metal.so /opt/tt-metal/build/lib/libtt_metal.so
 USER 1000:1000
 EOF
-
 docker build -t "$OUT_IMAGE" "$ART"
+docker run --rm --entrypoint bash "$OUT_IMAGE" -c '/opt/tt-venv/bin/python -c "import ttnn; print(\"ttnn import ok\")"'
 
-REF=$(docker ps -aq --filter "name=$CONTAINER" | head -1)
-OLD="${REF:-$CONTAINER}"
-DOCKER_IMAGE="$OUT_IMAGE" MOUNT_SO=0 bash "$SCRIPT_DIR/gpt_oss_docker_cq_sleep50_tens.sh"
-
-echo "=== Done: $OUT_IMAGE ==="
+echo "=== Built $OUT_IMAGE (SWAP_LIVE=$SWAP_LIVE) ==="
+if [[ "$SWAP_LIVE" == "1" ]]; then
+  bash "$SCRIPT_DIR/gpt_oss_patched_run.sh"
+fi

@@ -1,0 +1,416 @@
+{
+ "summary": {
+  "engine_pid": 42712,
+  "concurrency": 2,
+  "max_tokens": 512,
+  "requests": 10,
+  "good_completions": 10,
+  "wall_s": 78.87,
+  "aggregate_completion_tok_s": 64.43,
+  "completion_tokens": 5082,
+  "enginecore_cpu_pct_median": 209.9,
+  "enginecore_cpu_pct_mean": 205.0,
+  "k10temp_c_median": 91.625,
+  "k10temp_c_peak": 94.75,
+  "finish_reasons": [
+   "length",
+   "stop"
+  ]
+ },
+ "results": [
+  {
+   "i": 0,
+   "s": 15.93213677406311,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2175,
+   "head": "## How Vaccines Train the Immune System: A Comprehensive, Step\u2011by\u2011Step Guide\n\nVa"
+  },
+  {
+   "i": 1,
+   "s": 15.931642055511475,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2335,
+   "head": "## How Vaccines Train the Immune System  \n*(A comprehensive, step\u2011by\u2011step guide "
+  },
+  {
+   "i": 2,
+   "s": 15.549357652664185,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2307,
+   "head": "## How Vaccines Train the Immune System \u2013 A Comprehensive, Step\u2011by\u2011Step Guide\n\nV"
+  },
+  {
+   "i": 3,
+   "s": 14.613158226013184,
+   "completion_tokens": 474,
+   "finish": "stop",
+   "chars": 2069,
+   "head": "I\u2019m happy to dive into how vaccines train the immune system!  \nJust to make sure"
+  },
+  {
+   "i": 4,
+   "s": 15.755144357681274,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2154,
+   "head": "Below is a **long, detailed, and structured explanation** of how vaccines train "
+  },
+  {
+   "i": 5,
+   "s": 15.755095481872559,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2166,
+   "head": "Below is a **long, detailed, step\u2011by\u2011step explanation** of how vaccines train th"
+  },
+  {
+   "i": 6,
+   "s": 15.755253791809082,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2215,
+   "head": "Below is a **long, detailed, step\u2011by\u2011step explanation** of how vaccines train th"
+  },
+  {
+   "i": 7,
+   "s": 15.755256652832031,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2217,
+   "head": "**Request\u202f7 \u2013 How Vaccines Train the Immune System**\n\nBelow is a comprehensive, "
+  },
+  {
+   "i": 8,
+   "s": 15.75208044052124,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2157,
+   "head": "Below is a **long, detailed, step\u2011by\u2011step explanation** of how vaccines train th"
+  },
+  {
+   "i": 9,
+   "s": 15.87878680229187,
+   "completion_tokens": 512,
+   "finish": "length",
+   "chars": 2273,
+   "head": "## How Vaccines Train the Immune System: A Comprehensive, Step\u2011by\u2011Step Guide\n\nVa"
+  }
+ ],
+ "samples": [
+  {
+   "cpu": 194.9453411766949,
+   "temp": 87.25
+  },
+  {
+   "cpu": 206.8967071283515,
+   "temp": 87.875
+  },
+  {
+   "cpu": 209.92492499649651,
+   "temp": 88.375
+  },
+  {
+   "cpu": 208.95610944451795,
+   "temp": 88.875
+  },
+  {
+   "cpu": 210.93743749326666,
+   "temp": 89.25
+  },
+  {
+   "cpu": 207.92886116128767,
+   "temp": 89.625
+  },
+  {
+   "cpu": 212.94826453171783,
+   "temp": 89.625
+  },
+  {
+   "cpu": 207.9529982942622,
+   "temp": 89.5
+  },
+  {
+   "cpu": 209.9607541009867,
+   "temp": 90.625
+  },
+  {
+   "cpu": 209.93293043928415,
+   "temp": 90.25
+  },
+  {
+   "cpu": 209.9512952303269,
+   "temp": 90.125
+  },
+  {
+   "cpu": 175.9389250100101,
+   "temp": 89.875
+  },
+  {
+   "cpu": 199.90801275619995,
+   "temp": 90.0
+  },
+  {
+   "cpu": 209.91937157926222,
+   "temp": 90.875
+  },
+  {
+   "cpu": 209.90876586909786,
+   "temp": 90.75
+  },
+  {
+   "cpu": 197.93775370189363,
+   "temp": 90.75
+  },
+  {
+   "cpu": 197.91548856734656,
+   "temp": 90.5
+  },
+  {
+   "cpu": 209.9236241697114,
+   "temp": 90.375
+  },
+  {
+   "cpu": 208.94609840429462,
+   "temp": 91.75
+  },
+  {
+   "cpu": 210.9143128421109,
+   "temp": 92.375
+  },
+  {
+   "cpu": 209.95780124033794,
+   "temp": 92.375
+  },
+  {
+   "cpu": 210.9607683660208,
+   "temp": 92.375
+  },
+  {
+   "cpu": 211.95310485808653,
+   "temp": 92.25
+  },
+  {
+   "cpu": 208.9398731167669,
+   "temp": 91.875
+  },
+  {
+   "cpu": 211.92779616815466,
+   "temp": 91.75
+  },
+  {
+   "cpu": 208.93813010273274,
+   "temp": 91.625
+  },
+  {
+   "cpu": 207.93540291071113,
+   "temp": 91.5
+  },
+  {
+   "cpu": 172.9421094127618,
+   "temp": 91.125
+  },
+  {
+   "cpu": 203.91880788584484,
+   "temp": 91.25
+  },
+  {
+   "cpu": 210.9222048161386,
+   "temp": 91.375
+  },
+  {
+   "cpu": 163.9512559852091,
+   "temp": 91.375
+  },
+  {
+   "cpu": 149.95784752315762,
+   "temp": 91.0
+  },
+  {
+   "cpu": 210.92944383389974,
+   "temp": 91.0
+  },
+  {
+   "cpu": 208.94221378136004,
+   "temp": 91.125
+  },
+  {
+   "cpu": 210.9169266789261,
+   "temp": 91.375
+  },
+  {
+   "cpu": 209.95194581318364,
+   "temp": 91.25
+  },
+  {
+   "cpu": 208.94833959861666,
+   "temp": 91.125
+  },
+  {
+   "cpu": 209.9411366518253,
+   "temp": 91.375
+  },
+  {
+   "cpu": 206.92703316639586,
+   "temp": 91.5
+  },
+  {
+   "cpu": 210.91476523230818,
+   "temp": 91.75
+  },
+  {
+   "cpu": 208.9192576130412,
+   "temp": 91.625
+  },
+  {
+   "cpu": 208.92831996621334,
+   "temp": 91.625
+  },
+  {
+   "cpu": 210.93351599975784,
+   "temp": 91.625
+  },
+  {
+   "cpu": 165.94215788011056,
+   "temp": 91.25
+  },
+  {
+   "cpu": 209.91266784539454,
+   "temp": 91.25
+  },
+  {
+   "cpu": 206.93566415165571,
+   "temp": 91.375
+  },
+  {
+   "cpu": 208.95855009229734,
+   "temp": 91.625
+  },
+  {
+   "cpu": 187.9549639847744,
+   "temp": 91.125
+  },
+  {
+   "cpu": 212.90548372013882,
+   "temp": 92.375
+  },
+  {
+   "cpu": 209.90841569883133,
+   "temp": 92.25
+  },
+  {
+   "cpu": 210.9256231792731,
+   "temp": 91.875
+  },
+  {
+   "cpu": 209.9237742642869,
+   "temp": 91.5
+  },
+  {
+   "cpu": 212.95334050180406,
+   "temp": 91.625
+  },
+  {
+   "cpu": 207.93842613094938,
+   "temp": 91.875
+  },
+  {
+   "cpu": 213.90952599069894,
+   "temp": 91.875
+  },
+  {
+   "cpu": 211.92006837173366,
+   "temp": 93.5
+  },
+  {
+   "cpu": 210.9169769456536,
+   "temp": 94.625
+  },
+  {
+   "cpu": 213.93394745303357,
+   "temp": 94.75
+  },
+  {
+   "cpu": 196.93942931561062,
+   "temp": 94.375
+  },
+  {
+   "cpu": 180.92446929318135,
+   "temp": 94.0
+  },
+  {
+   "cpu": 210.93844302790973,
+   "temp": 93.75
+  },
+  {
+   "cpu": 207.9244011135821,
+   "temp": 93.625
+  },
+  {
+   "cpu": 204.9267124965799,
+   "temp": 93.125
+  },
+  {
+   "cpu": 195.94440702334458,
+   "temp": 92.5
+  },
+  {
+   "cpu": 208.91696725263353,
+   "temp": 92.375
+  },
+  {
+   "cpu": 211.94780014096602,
+   "temp": 92.25
+  },
+  {
+   "cpu": 209.9212727160496,
+   "temp": 92.25
+  },
+  {
+   "cpu": 211.93820180396887,
+   "temp": 92.125
+  },
+  {
+   "cpu": 208.94634742351167,
+   "temp": 92.125
+  },
+  {
+   "cpu": 211.9068364604871,
+   "temp": 92.125
+  },
+  {
+   "cpu": 209.92142280726256,
+   "temp": 92.125
+  },
+  {
+   "cpu": 209.9258255783303,
+   "temp": 92.0
+  },
+  {
+   "cpu": 213.9181926772465,
+   "temp": 92.25
+  },
+  {
+   "cpu": 207.93039744424541,
+   "temp": 92.5
+  },
+  {
+   "cpu": 174.93681209794798,
+   "temp": 92.25
+  },
+  {
+   "cpu": 203.90111949990683,
+   "temp": 92.125
+  },
+  {
+   "cpu": 210.94397363981372,
+   "temp": 92.125
+  },
+  {
+   "cpu": 211.92713953609203,
+   "temp": 92.125
+  }
+ ]
+}

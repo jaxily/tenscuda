@@ -255,6 +255,24 @@ container after a configurable idle period so the card can drop to its idle cloc
 same container back with `tens-llm ensure-up`. Disabled by default. See that README for safety
 gates, systemd install, and rollback.
 
+## gpt-oss Docker CQ-wait sleep (tens)
+
+The stock `gpt-oss-20b` image ships its own `libtt_metal.so` (Ubuntu 22.04, glibc 2.35). A host-built patched lib will not load in that image (`GLIBC_2.38` / `GLIBCXX_3.4.32`). Build the patch with gcc-12 inside the image instead:
+
+```bash
+# image-rev worktree + patch, then:
+bash scripts/build_gpt_oss_lib_in_image_glibc.sh   # new tag …-dp-cqsleep, does not swap live
+```
+
+Swap and roll back (card 1, :20000):
+
+```bash
+bash scripts/gpt_oss_patched_run.sh    # stops stock, starts …-nopc-cqsleep
+bash scripts/gpt_oss_restore_stock.sh  # removes the test container, starts stock again
+```
+
+c=2 bench on 3 Dec 2026 (10 × 512 tokens): EngineCore CPU 296.9% → 209.9%, tok/s 64.49 → 64.43 (flat), k10temp about 4°C cooler. Details in [results/gpt-oss-cqsleep-2026-12-03/SUMMARY.md](results/gpt-oss-cqsleep-2026-12-03/SUMMARY.md). Do not use `TT_METAL_CQ_WAIT_MODE=irq`.
+
 ## Benchmark your card
 
 A speedtest-style standard benchmark: fixed prompt, 32 new tokens, greedy decoding, seed 0,
