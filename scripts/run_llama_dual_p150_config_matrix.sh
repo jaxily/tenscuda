@@ -12,7 +12,12 @@ OUT_JSON="$REPO/results/llama_dual_p150_config_matrix_${TS}.json"
 TT_METAL="${TT_METAL_HOME:-$HOME/tt-metal}"
 MESH_DESC_DIR="$TT_METAL/tt_metal/fabric/mesh_graph_descriptors"
 LOG_DIR="/tmp/llama_dual_p150_${TS}"
+MASTER_LOG="${MASTER_LOG:-/tmp/llama_dual_p150_matrix.log}"
 mkdir -p "$LOG_DIR" "$REPO/results"
+printf '%s\n' "$LOG_DIR" > /tmp/llama_dual_p150_matrix.latest
+ln -sfn "$LOG_DIR" /tmp/llama_dual_p150_matrix.dir
+: >"$MASTER_LOG"
+exec > >(tee -a "$MASTER_LOG") 2>&1
 
 MODELS=(
   "unsloth/Llama-3.2-1B-Instruct|1B"
