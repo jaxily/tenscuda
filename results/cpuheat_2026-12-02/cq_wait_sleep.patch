@@ -1,0 +1,51 @@
+--- /tmp/cq_backing.cpp.orig	2026-12-01 10:09:37.047226684 -0800
++++ /home/jake/tt-metal/tt_metal/impl/dispatch/cq_backing.cpp	2026-12-02 21:35:59.960088944 -0800
+@@ -37,6 +37,29 @@
+ 
+ namespace {
+ 
++// Optional host backoff while spin-polling completion/fetch queues.
++// Default 0 keeps historical busy-wait. Set TT_METAL_CQ_WAIT_SLEEP_US (e.g. 50)
++// to sleep that many microseconds per poll iteration and cut host CPU heat.
++inline void cq_wait_backoff() {
++    static const long sleep_us = []() -> long {
++        const char* value = std::getenv("TT_METAL_CQ_WAIT_SLEEP_US");
++        if (value == nullptr || value[0] == '\0') {
++            return 0;
++        }
++        char* end = nullptr;
++        const long parsed = std::strtol(value, &end, 10);
++        if (end == value || parsed < 0) {
++            return 0;
++        }
++        return parsed;
++    }();
++    if (sleep_us > 0) {
++        std::this_thread::sleep_for(std::chrono::microseconds(sleep_us));
++    } else {
++        std::this_thread::yield();
++    }
++}
++
+ // The timeout counts from the last change in get_progress(); a non-positive timeout_duration waits forever.
+ template <typename StillWaiting, typename OnTimeout, typename GetProgress>
+ void loop_and_wait_with_timeout(
+@@ -84,7 +107,7 @@
+             }
+             ecc_watch.poll();
+ 
+-            std::this_thread::yield();
++            cq_wait_backoff();
+         }
+     } else {
+         while (exit_condition == nullptr || !exit_condition->load(std::memory_order_acquire)) {
+@@ -92,6 +115,9 @@
+             if (!still_waiting()) {
+                 break;
+             }
++            // Without an operation timeout the historical path was a pure
++            // busy-wait (no yield). Always backoff so host CPUs can sleep.
++            cq_wait_backoff();
+         }
+     }
+ }
