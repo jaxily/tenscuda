@@ -75,7 +75,8 @@ for candidate in cq_backing.cpp system_memory_manager.cpp; do
 done
 [[ -n "$CQ_FILE" ]] || { echo "no CQ wait source under $DISPATCH_DIR" >&2; exit 1; }
 
-if ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/true)' "$CQ_FILE" 2>/dev/null; then
+if ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/true);' "$CQ_FILE" 2>/dev/null \
+   || ! grep -q 'cq_wait_backoff(/\*yield_when_unset=\*/false);' "$CQ_FILE" 2>/dev/null; then
   echo "=== Apply CQ sleep patch → $CQ_FILE ==="
   python3 "$SCRIPT_DIR/_apply_cq_wait_sleep_patch.py" "$CQ_FILE"
 fi
