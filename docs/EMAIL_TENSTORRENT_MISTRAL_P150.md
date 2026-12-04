@@ -1,12 +1,12 @@
-# Draft email — Tim Stewart / Tenstorrent (Mistral Small 3.2 on 1×P150)
+# Draft email — Tenstorrent (Mistral Small 3.2 on 1×P150)
 
-**To:** Tim Stewart — confirm address before send (likely `tstewart@tenstorrent.com`).  
+**To:** _(who should this go to?)_  
 **From:** Jake Johnson  
 **Subject:** Mistral Small 3.2 24B running on a single Blackhole P150 (L1 CB tune)
 
 ---
 
-Hi Tim / team,
+Hi team,
 
 Quick win from the UpTens / tenscuda lab that felt worth flagging.
 
