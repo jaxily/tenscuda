@@ -38,7 +38,9 @@ Lab applicators / repro (tenscuda):
 - `scripts/run_mistral_small_32_p150_probe.sh`
 - Log: `results/mistral_small_32_p150_probe_20261204T2127Z.log` (on lab host)
 
-Happy to upstream a minimal `model_config.py` patch (Mistral-Small P150 `in0_block_w` caps + optional 3.2 alias) if useful, or jump on a call.
+Upstream PR: https://github.com/tenstorrent/tt-metal/pull/68846
+
+This path also backs **RagMD** production extract (Mistral Small 3.2 24B on P150). Happy to jump on a call.
 
 Best,  
 Jake  

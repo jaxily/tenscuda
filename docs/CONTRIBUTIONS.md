@@ -22,6 +22,7 @@ endorsed by Tenstorrent Inc.
 | `uptens` (Ubuntu TensCUDA Monitor) | [monitor/](../monitor) and [packaging/](../packaging) | Public on `main` (`uptens` CLI / desktop entry) |
 | Terminal monitor (`uptens --tty`) | [`monitor/term.py`](monitor/term.py) | Public on `main` |
 | P150 Llama: Meta→Llama, prefill table, DRAM readers (1B–11B) | [tenstorrent/tt-metal#67991](https://github.com/tenstorrent/tt-metal/pull/67991) | **Open** — review requested; not on `tenstorrent/main`. Repro: [MODEL_FLEET_TUNE_PLAN.md](MODEL_FLEET_TUNE_PLAN.md) |
+| Mistral Small 3.2 **24B** on 1×P150 (RagMD extract) | [tenstorrent/tt-metal#68846](https://github.com/tenstorrent/tt-metal/pull/68846) | **Open** — [RAGMD_MISTRAL_24B.md](RAGMD_MISTRAL_24B.md) |
 | Honor `power_policy` on chardev open | [tenstorrent/tt-kmd#339](https://github.com/tenstorrent/tt-kmd/pull/339) | Open, not merged |
 | `tt-smi --sysfs` (no device open, no DMA buffer) | [tenstorrent/tt-smi#294](https://github.com/tenstorrent/tt-smi/pull/294) | Open, not merged |
 | `tt-smi --query` / `--format` / `--watch` | [tenstorrent/tt-smi#295](https://github.com/tenstorrent/tt-smi/pull/295) | Open, not merged (depends on #294) |
@@ -288,12 +289,12 @@ Suggested follow-ups, not included in the open pull requests:
 
 ## Production use
 
-A 24/7 GraphRAG medical-evidence pipeline (RagMD) serves **gpt-oss-20b**
-under vLLM on one P150a. In that setting, concurrency **c=2** has been
-stable; **c=4** faulted the card, so production stays at c=2. Native
-serving throughput for gpt-oss-20b was also measured on this class of
-card; that figure is not yet checked into this repository's `results/`
-tree.
+A 24/7 GraphRAG medical-evidence pipeline (RagMD) serves **Mistral Small 3.2
+24B Instruct** for extract/summary on a P150a (Llama-3.2-3B pre-screen on a
+second card when dual-P150 is up). See [RAGMD_MISTRAL_24B.md](RAGMD_MISTRAL_24B.md)
+and [tt-metal#68846](https://github.com/tenstorrent/tt-metal/pull/68846).
+Earlier production used **gpt-oss-20b** (concurrency **c=2** stable; **c=4**
+faulted); gpt-oss throughput notes remain under `docs/GPT_OSS*.md`.
 
 The driver power-policy patch and the sysfs telemetry path were developed next
 to this workload. The serving process was not restarted for those tests.

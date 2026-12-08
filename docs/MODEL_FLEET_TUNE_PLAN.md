@@ -50,6 +50,6 @@ Scripts: `apply_tt_metal_p150_patches_selective.py`, `run_llama_small_p150_matri
 ## RagMD wiring (implemented)
 
 - **Intake pre-screen:** `unsloth/Llama-3.2-3B-Instruct` on P150 (`~2.6k` agg tok/s tuned) via OpenAI-compatible `/v1/chat/completions`
-- **Extract/summary:** `gpt-oss-20b` on `:20000` (unchanged)
+- **Extract/summary:** Mistral Small **3.2 24B** on `:20000` — [RAGMD_MISTRAL_24B.md](RAGMD_MISTRAL_24B.md) (legacy: `RAGMD_EXTRACT_BACKEND=gpt-oss`)
 - **Overnight:** `ragmd/scripts/medical-library/run_prescreen_overnight.sh` + `tenscuda/scripts/serve_llama_32_3b_openai.sh`
 - **Docs:** `ragmd/docs/medical-library/model-ladder-prescreen.md`

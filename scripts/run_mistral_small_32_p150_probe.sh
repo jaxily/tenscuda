@@ -24,12 +24,7 @@ if [[ -f "$HOME/.cache/huggingface/token" ]]; then
 fi
 
 echo "=== apply 3.2 alias + P150 L1 tune ===" | tee "$LOG"
-TT_METAL_HOME="$TT_METAL" python "$REPO/scripts/apply_mistral_small_32_alias.py" 2>&1 | tee -a "$LOG"
-TT_METAL_HOME="$TT_METAL" \
-  IN0_BLOCK_W="${IN0_BLOCK_W:-2}" \
-  DECODE_IN0_BLOCK_W="${DECODE_IN0_BLOCK_W:-1}" \
-  MISTRAL_DECODE_DRAM_OUT="${MISTRAL_DECODE_DRAM_OUT:-0}" \
-  python "$REPO/scripts/apply_mistral_p150_l1_tune.py" 2>&1 | tee -a "$LOG"
+bash "$REPO/scripts/apply_mistral_p150_tt_metal.sh" 2>&1 | tee -a "$LOG"
 TT_METAL_HOME="$TT_METAL" python "$REPO/scripts/apply_mistral_demo_max_gen.py" 2>&1 | tee -a "$LOG"
 
 # Optional: TTNN_CONFIG_OVERRIDES='{"enable_logging":true,"enable_detailed_buffer_report":true}'
