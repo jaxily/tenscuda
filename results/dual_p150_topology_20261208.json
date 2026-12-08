@@ -1,0 +1,31 @@
+{
+  "ts": "2026-12-08T11:26Z",
+  "host": "tens",
+  "method": "ssh tt-smi -ls and tt-smi -s (host ~/.local/bin)",
+  "driver": "TT-KMD 2.11.0",
+  "tt_smi": "6.7.0",
+  "inter_p150_fabric_cable": "installed (operator confirmed 2026-12-08)",
+  "umd_chips": [
+    {
+      "chip_id": 0,
+      "pci_bdf": "0000:01:00.0",
+      "board": "p150a Blackhole",
+      "pcie_usage_telem": "0x1",
+      "eth_live_status": "0x900000",
+      "eth_fw_version": "0x10c02",
+      "aiclk_hex": "0x546",
+      "production_note": "Mistral 24B vLLM extract :20002 (Dec 8)"
+    },
+    {
+      "chip_id": 1,
+      "pci_bdf": "0000:04:00.0",
+      "board": "p150a Blackhole",
+      "pcie_usage_telem": "0x1",
+      "eth_live_status": "0x14000000",
+      "eth_fw_version": "0x10c02",
+      "aiclk_hex": "0x546",
+      "production_note": "Llama 8B verify vLLM :20003 (Dec 8)"
+    }
+  ],
+  "interpretation": "Two distinct UMD chips on PCIe; ETH_LIVE_STATUS differs per chip (expected on linked pair). Fabric TP2 still requires MESH_DEVICE=P150x2 + p150_x2_mesh_graph_descriptor — re-validate with run_fabric_tp2_smoke.sh when both cards are idle."
+}
