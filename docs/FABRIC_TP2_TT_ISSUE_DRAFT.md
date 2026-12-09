@@ -1,15 +1,16 @@
-# Draft: tt-metal fabric TP2 on 2×P150a (`tens`) — routing table fatal
+# Draft: tt-metal — stock P150x2 mesh expects 4 ETH links, desktop cable has 2
 
-**Do not post until Jake reviews.** Attach topology JSON + pytest log.
+**Update 2026-12-09:** Lab workaround PASS — use `tt_metal_extra/p150_x2_2ch_mesh_graph_descriptor.textproto` (see [DUAL_P150_FABRIC.md](DUAL_P150_FABRIC.md)). Consider upstreaming a 2-link variant or auto-detect.
 
 ## Summary
 
-With an inter-P150 fabric link installed, `MESH_DEVICE=P150x2` + `p150_x2_mesh_graph_descriptor.textproto` fails immediately in `set_fabric_config`:
+With an inter-P150 fabric link installed, **stock** `p150_x2_mesh_graph_descriptor.textproto` (4 channels) fails:
 
 ```
-TT_FATAL @ tt_metal/fabric/control_plane.cpp:1779:
-  connected_eth_cores.size() >= edge.connected_chip_ids.size()
+TT_FATAL: Expected 4 eth links from physical chip 0 to physical chip 1
 ```
+
+Topology discovery (FW **19.15.0**) reports only **2 channels** tray 1 ↔ tray 4.
 
 Smoke: `bash ~/tenscuda/scripts/run_fabric_tp2_smoke.sh`  
 Artifact: [results/fabric_tp2_smoke_20261208T1927Z.json](../results/fabric_tp2_smoke_20261208T1927Z.json)  

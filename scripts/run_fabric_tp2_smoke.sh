@@ -44,7 +44,13 @@ MODEL="unsloth/Llama-3.2-1B-Instruct"
 export HF_MODEL="$MODEL"
 export MESH_DEVICE="P150x2"
 export TT_METAL_VISIBLE_DEVICES="0,1"
-export TT_MESH_GRAPH_DESC_PATH="$MESH_DESC_DIR/p150_x2_mesh_graph_descriptor.textproto"
+# Desktop 2×P150a + one inter-card cable: UMD reports 2 ETH channels (not 4).
+# Stock p150_x2_mesh_graph_descriptor.textproto fatals; use lab 2ch descriptor.
+FABRIC_MESH_DESC="${FABRIC_MESH_DESC:-$REPO/tt_metal_extra/p150_x2_2ch_mesh_graph_descriptor.textproto}"
+if [[ ! -f "$FABRIC_MESH_DESC" ]]; then
+  FABRIC_MESH_DESC="$MESH_DESC_DIR/p150_x2_mesh_graph_descriptor.textproto"
+fi
+export TT_MESH_GRAPH_DESC_PATH="$FABRIC_MESH_DESC"
 LOG="$LOG_DIR/1B_fabric_tp2.log"
 
 echo "pytest fabric_tp2 → $LOG"

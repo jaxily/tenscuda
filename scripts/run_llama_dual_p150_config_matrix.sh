@@ -34,7 +34,13 @@ CONFIGS=(
   "pcie1_dev1|N150|1|"
 )
 if [[ "$SKIP_FABRIC_TP2" == "0" ]]; then
-  CONFIGS+=("fabric_tp2|P150x2|0,1|p150_x2_mesh_graph_descriptor.textproto")
+  FABRIC_GRAPH="${FABRIC_MESH_GRAPH:-p150_x2_2ch_mesh_graph_descriptor.textproto}"
+  if [[ "$FABRIC_GRAPH" == p150_x2_2ch_mesh_graph_descriptor.textproto ]] && [[ -f "$REPO/tt_metal_extra/$FABRIC_GRAPH" ]]; then
+    export TT_MESH_GRAPH_DESC_PATH_OVERRIDE="$REPO/tt_metal_extra/$FABRIC_GRAPH"
+    CONFIGS+=("fabric_tp2|P150x2|0,1|$FABRIC_GRAPH")
+  else
+    CONFIGS+=("fabric_tp2|P150x2|0,1|p150_x2_mesh_graph_descriptor.textproto")
+  fi
 else
   echo "SKIP fabric_tp2 (no inter-P150 link — set SKIP_FABRIC_TP2=0 to try anyway)"
 fi
@@ -99,8 +105,12 @@ run_one() {
   export MESH_DEVICE="$mesh"
   export TT_METAL_VISIBLE_DEVICES="$vis"
   unset TT_MESH_GRAPH_DESC_PATH
-  if [[ -n "$graph" && -f "$MESH_DESC_DIR/$graph" ]]; then
-    export TT_MESH_GRAPH_DESC_PATH="$MESH_DESC_DIR/$graph"
+  if [[ -n "$graph" ]]; then
+    if [[ -f "$REPO/tt_metal_extra/$graph" ]]; then
+      export TT_MESH_GRAPH_DESC_PATH="$REPO/tt_metal_extra/$graph"
+    elif [[ -f "$MESH_DESC_DIR/$graph" ]]; then
+      export TT_MESH_GRAPH_DESC_PATH="$MESH_DESC_DIR/$graph"
+    fi
   fi
   export HF_MODEL="$model"
   local log="$LOG_DIR/${tag}.log"

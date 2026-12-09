@@ -63,11 +63,20 @@ Default: briefly stops vLLM on `:20002` / `:20003`, runs one `P150x2` pytest, re
 
 Historical: [llama_dual_p150_config_matrix_2026-12-02T2024Z.json](../results/llama_dual_p150_config_matrix_2026-12-02T2024Z.json) — all `fabric_tp2` legs failed.
 
-**2026-12-08 smoke** (cable installed): [fabric_tp2_smoke_20261208T1927Z.json](../results/fabric_tp2_smoke_20261208T1927Z.json) — still **fails** at fabric init:
+**2026-12-08** stock `p150_x2_mesh_graph_descriptor.textproto` (4 channels) **failed** — host only has **2 ETH channels** between cards.
 
-`connected_eth_cores.size() >= edge.connected_chip_ids.size()` (`control_plane.cpp:1779`).
+**2026-12-09 PASS** with lab descriptor [`tt_metal_extra/p150_x2_2ch_mesh_graph_descriptor.textproto`](../tt_metal_extra/p150_x2_2ch_mesh_graph_descriptor.textproto):
 
-Draft for Tenstorrent: [FABRIC_TP2_TT_ISSUE_DRAFT.md](FABRIC_TP2_TT_ISSUE_DRAFT.md).
+- Llama-3.2-1B batch-32: **~5737 tok/s aggregate** — [fabric_tp2_1b_PASS_20261209T0130Z.json](../results/fabric_tp2_1b_PASS_20261209T0130Z.json)
+
+```bash
+export MESH_DEVICE=P150x2 TT_METAL_VISIBLE_DEVICES=0,1
+export TT_MESH_GRAPH_DESC_PATH=~/tenscuda/tt_metal_extra/p150_x2_2ch_mesh_graph_descriptor.textproto
+```
+
+Use `bash scripts/run_fabric_tp2_smoke.sh` (defaults to 2ch descriptor on `tens`).
+
+RagMD / vLLM Mistral 24B remain **single-card** until a TP2 serve profile is tuned; combining cards is proven on tt-metal demos first.
 
 ## Roadmap decision
 
